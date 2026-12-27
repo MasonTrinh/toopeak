@@ -50,9 +50,8 @@
 .tile-lp .lp-group > h3 { padding:14px 18px; border-bottom:var(--neo-border); background:var(--neo-main); color:var(--neo-on); font-size:18px; }
 .tile-lp .lp-feature + .lp-feature { border-top:3px solid var(--neo-line); }
 .tile-lp .lp-feature:hover { background:var(--neo-off); }
-.tile-lp .lp-feature[aria-expanded='true'] { background:var(--neo-sun); color:var(--neo-on); }
-.tile-lp .lp-feature:focus-visible { outline-offset:-6px; }
-.tile-lp .lp-detail { margin:0; border:0; border-radius:0; border-top:var(--neo-border); }
+.tile-lp .lp-feature:has(> [aria-expanded='true']) { background:var(--neo-sun); color:var(--neo-on); }
+.tile-lp .lp-feature:has(> :focus-visible) { outline-offset:-6px; }
 .tile-lp .tile-paint { padding:26px; }
 .tile-lp .tile-paint h2 { font-size:24px; }
 .tile-lp .tile-about { gap:32px; padding:44px 44px 0; background:var(--neo-main); color:var(--neo-on); }

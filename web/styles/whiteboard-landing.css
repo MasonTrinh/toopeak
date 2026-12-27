@@ -89,9 +89,8 @@
 .board-lp .lp-feature:is(*,:last-child) > .lp-feature-text { padding:9px 12px; }
 .board-lp .lp-feature:is(*,:last-child) .lp-feature-text > span { color:var(--text-muted); font-size:17px; }
 .board-lp .lp-feature:hover { background:var(--wb-tint); }
-.board-lp .lp-feature[aria-expanded='true'] { background:var(--wb-accent-tint); }
-.board-lp .lp-feature[aria-expanded='true'] .lp-feature-text > span { color:var(--text); }
-.board-lp .lp-detail { grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); border:0; border-radius:12px; background:var(--wb-tint); color:var(--text); }
+.board-lp .lp-feature:has(> [aria-expanded='true']) { background:var(--wb-accent-tint); }
+.board-lp .lp-feature:has(> [aria-expanded='true']) .lp-feature-text > span { color:var(--text); }
 .board-lp .lp-palettes { margin-top:0; }
 .board-lp .lp-palettes .palette-choice { border:1px solid transparent; border-image:var(--wb-frame); box-shadow:none; }
 .board-lp .lp-palettes .palette-choice.is-selected { background:var(--wb-accent-tint); }

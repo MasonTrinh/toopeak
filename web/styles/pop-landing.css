@@ -70,9 +70,7 @@
 .tile-lp .lp-group:nth-child(4) { background:var(--pop-leaf); }
 .tile-lp .lp-group > h3 { padding:0 18px 10px; font-size:30px; }
 .tile-lp .lp-feature { border-radius:24px; }
-.tile-lp .lp-feature:is(:hover,[aria-expanded='true']) { border-radius:24px; background:#fff; color:var(--pop-ink); }
-.tile-lp .lp-detail .btn { background:var(--pop-tint); }
-.tile-lp .lp-detail { margin-top:14px; border:0; border-radius:28px; background:var(--surface); color:var(--text); }
+.tile-lp .lp-feature:is(:hover,:has(> [aria-expanded='true'])) { border-radius:24px; background:#fff; color:var(--pop-ink); }
 .tile-lp .tile-paint { padding:32px 36px; background:var(--pop-cap); color:var(--pop-on-cap); }
 .tile-paint > p { margin-top:8px; font-size:18px; font-weight:500; }
 .tile-lp .tile-paint .palette-choice { border:0; border-radius:28px; background:#fff; color:var(--pop-ink); }

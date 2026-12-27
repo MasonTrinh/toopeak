@@ -37,7 +37,14 @@
 [data-motion='on'] [data-reveal='deal'][data-in] .lp-feature { animation: lp-deal 620ms cubic-bezier(.2,1.1,.4,1) calc(var(--i) * 80ms) backwards; }
 [data-motion='on'] [data-reveal='deal']:not([data-in]) .lp-feature { opacity: 0; }
 @keyframes lp-deal { from { opacity: 0; transform: translate(-46px, 80px) rotate(-7deg) scale(.92); } }
-.lp-about .lp-about-art { position: relative; min-height: 430px; } 
+.lp-about .lp-about-art { position: relative; min-height: 430px; }
+@media (max-width: 860px) {
+  .lp-about { gap: var(--space-5); padding-block: var(--space-5); }
+  .lp-about .lp-about-art { min-height: 340px; }
+}
+@media (max-width: 640px) {
+  .lp-about .lp-about-art { min-height: 280px; }
+}
 
 /* What the chick says. The bubble opens towards the free side. */
 .lp-say { position: absolute; width: max-content; max-width: 250px; padding: 11px 16px; border: 2px solid var(--border-strong); border-radius: 20px; background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.45; font-weight: 600; pointer-events: none; text-wrap: balance; animation: lp-say 420ms cubic-bezier(.2,1.6,.4,1) both; }

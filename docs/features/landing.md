@@ -54,6 +54,7 @@ A visitor whose device has the design Neobrutalism or Playful Pop ([appearance](
   help chat (`guideForAssistant()`).
 - **The feature cards** sit three a row (two from 980px down, a swipe row on phones). A card left alone on the last row spans it, laid out sideways
   (the last rules before the breakpoints in [landing.css](../../web/styles/landing.css)).
+- In all four designs, selecting a feature or following a `#feature-<id>` link opens a fixed-size dialog. The preview and instructions scroll together under the title and close button.
 - **The chick** is `web/public/brand/chick-hello.webp` ([ChickArt](../../web/shared/ui/molecules/ChickArt.js)). It is in the repository, not
   in the media dataset, because Hugging Face forbids caching: every visit downloaded it again, in 0.6 to 10 seconds. Import it, do
   not link `/brand/...`: only an imported file gets an address that browsers keep for a year. (`npm run test:chick-pictures`)

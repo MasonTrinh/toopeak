@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { APP_GUIDE, GUIDE_GROUPS } from '@toopeak/shared/appGuide/index.js';
+import { Modal } from '@/shared/ui/organisms/Modal';
 import { FeatureClip } from '../previews/FeatureClip';
 import { wantsLessMotion } from '../state/chickEvents';
 import { FeatureDetail } from './FeatureDetail';
@@ -25,6 +26,19 @@ export function FeatureGuide({ hasClips = true }) {
   const section = useRef(null);
   const visible = useVisibleFeatures(section);
   const [openId, setOpenId] = useOpenFeature();
+  const chosen = APP_GUIDE.find((feature) => feature.id === openId);
+
+  useEffect(() => {
+    if (!chosen) return undefined;
+    const page = section.current.closest('.lp');
+    const previous = document.activeElement;
+    page.inert = true;
+    document.querySelector('.modal:has(.lp-detail) .modal-head button')?.focus({ preventScroll: true });
+    return () => {
+      page.inert = false;
+      previous?.focus({ preventScroll: true });
+    };
+  }, [chosen]);
 
   return (
     <section id="features" className="lp-features" ref={section}>
@@ -36,7 +50,6 @@ export function FeatureGuide({ hasClips = true }) {
       </div>
       {GUIDE_GROUPS.map((group) => {
         const features = APP_GUIDE.filter((feature) => feature.group === group.id);
-        const chosen = features.find((feature) => feature.id === openId);
         return (
           <div key={group.id} className="lp-group">
             <h3>{group.label}</h3>
@@ -48,28 +61,27 @@ export function FeatureGuide({ hasClips = true }) {
               data-reveal="deal"
             >
               {features.map((feature, index) => (
-                <button
-                  key={feature.id}
-                  type="button"
-                  className="lp-feature"
-                  style={{ '--i': index }}
-                  data-id={feature.id}
-                  aria-expanded={openId === feature.id}
-                  aria-controls={openId === feature.id ? `about-${feature.id}` : undefined}
-                  onClick={() => setOpenId(openId === feature.id ? null : feature.id)}
-                >
-                  {hasClips && <FeatureClip id={feature.id} playing={visible.has(feature.id)} />}
-                  <span className="lp-feature-text">
+                <div key={feature.id} className="lp-feature" style={{ '--i': index }} data-id={feature.id}>
+                  {hasClips && <FeatureClip id={feature.id} playing={!chosen && visible.has(feature.id)} />}
+                  <button
+                    type="button"
+                    className="lp-feature-text"
+                    aria-expanded={openId === feature.id}
+                    aria-haspopup="dialog"
+                    onClick={() => setOpenId(feature.id)}
+                  >
                     <b>{feature.name}</b>
                     <span>{feature.summary}</span>
-                  </span>
-                </button>
+                  </button>
+                </div>
               ))}
             </div>
-            {chosen && <FeatureDetail key={chosen.id} feature={chosen} onClose={() => setOpenId(null)} />}
           </div>
         );
       })}
+      <Modal open={!!chosen} title={chosen?.name} onClose={() => setOpenId(null)}>
+        {chosen && <FeatureDetail key={chosen.id} feature={chosen} />}
+      </Modal>
     </section>
   );
 }
@@ -111,14 +123,19 @@ function useOpenFeature() {
      */
     function followHash() {
       const id = window.location.hash.match(FEATURE_HASH)?.[1];
-      if (APP_GUIDE.some((feature) => feature.id === id)) setOpenId(id);
+      setOpenId(APP_GUIDE.some((feature) => feature.id === id) ? id : null);
     }
     followHash();
     window.addEventListener('hashchange', followHash);
     return () => window.removeEventListener('hashchange', followHash);
   }, []);
-  useEffect(() => {
-    if (openId) document.getElementById(`about-${openId}`).scrollIntoView({ block: 'nearest' });
-  }, [openId]);
-  return [openId, setOpenId];
+  return [
+    openId,
+    (id) => {
+      if (FEATURE_HASH.test(window.location.hash)) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      setOpenId(id);
+    },
+  ];
 }

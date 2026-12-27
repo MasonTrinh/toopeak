@@ -41,10 +41,8 @@
 
 .tile-lp .lp-features { width:auto; padding:0; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; }
 .tile-lp .lp-features-head { grid-column:1 / -1; display:block; }
-.tile-lp .lp-group:has(.lp-detail) { grid-column:1 / -1; }
 .tile-lp .lp-group > h3 { margin:0; }
 .tile-lp .lp-feature-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin:0; padding:0; }
-.tile-lp .lp-group:has(.lp-detail) .lp-feature-grid { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
 .tile-lp .lp-feature:is(*,:last-child) { display:block; grid-column:auto; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:inherit; }
 .tile-lp .lp-feature:is(:hover,:active) { transform:none; }
 .tile-lp .lp-feature:is(*,:last-child) > .lp-feature-text { padding:12px 18px; }
@@ -78,7 +76,7 @@
 @media (min-width:1101px) { .tile-step-cards .flashcard-stage .flashcard { height:380px; } }
 @media (max-width:640px) {
   .tile-lp .clip-player .rewind { display:none; } /* room for the Dictation switch */
-  .tile-dare-ask > div, .tile-about, .tile-lp .lp-feature-grid, .tile-lp .lp-group:has(.lp-detail) .lp-feature-grid { grid-template-columns:minmax(0,1fr); }
+  .tile-dare-ask > div, .tile-about, .tile-lp .lp-feature-grid { grid-template-columns:minmax(0,1fr); }
   .tile-lp .lp-feature-grid { overflow:visible; }
   .tile-about .chick-scene { height:220px; justify-self:end; }
   .tile-lp .lp-foot { grid-template-columns:1fr 1fr; }

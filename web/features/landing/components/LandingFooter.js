@@ -1,11 +1,11 @@
 import chickenMark from '@/public/brand/chicken-mark.webp';
 import { SLOGAN } from '@/shared/lib/slogan';
 
-/** The owner's profiles, from them and their GitHub account. */
+/** TooPeak and creator profiles. */
 const PROFILES = [
   {
     label: 'Facebook',
-    href: 'https://www.facebook.com/mhoang0000/',
+    href: 'https://www.facebook.com/toopeakapp/',
     icon: [
       // clean-code-ok: an icon path
       'M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.96 10.13 11.86v-8.39H7.08v-3.47h3.05V9.43c0-3.',

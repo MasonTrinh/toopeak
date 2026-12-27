@@ -65,3 +65,5 @@ from this page or its folder's `README.md`: `npm run test:docs` fails on a page 
 Never write a secret value; name the variable and where it is set.
 
 Skills for content work: [importing a session](../.claude/skills/toeic-import/SKILL.md), [importing an exam](../.claude/skills/toeic-exam-import/SKILL.md).
+
+Codex can [prepare a daily TooPeak Facebook quiz](../.agents/skills/toopeak-daily-quiz/SKILL.md) with a picture, caption and game room.

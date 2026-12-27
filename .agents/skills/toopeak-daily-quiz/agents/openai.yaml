@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "TooPeak mỗi ngày một câu"
+  short_description: "Bắt trend trong ngày, vẽ Gà và tạo phòng quiz TooPeak"
+  default_prompt: "Dùng $toopeak-daily-quiz làm bài hôm nay, tạo phòng và gửi mình duyệt."

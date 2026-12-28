@@ -13,8 +13,8 @@ lesson exercises (`content/library/exercises/`) — two papers must never share 
 
 | Step | Command | Output |
 |---|---|---|
-| 1. Extract | `npm run import-exam` (`scripts/import-exam-ets.mjs`) | `content/exam/<form>.json` + `public/assets/exam/<form>/images/` |
-| 2. Audio | `npm run voice-exam -- <form>` (`scripts/voice-exam.mjs`) | `public/assets/exam/<form>/audio/*.mp3`, writes `audio` + `audioSeconds` back into the JSON |
+| 1. Extract | `npm run import-exam` (`scripts/prepare-content/import-exam-ets.mjs`) | `content/exam/<form>.json` + `public/assets/exam/<form>/images/` |
+| 2. Audio | `npm run voice-exam -- <form>` (`scripts/voice/voice-exam.mjs`) | `public/assets/exam/<form>/audio/*.mp3`, writes `audio` + `audioSeconds` back into the JSON |
 | 3. Verify | `npm run test:exam` | asserts 200 q, 7 Parts, media available locally or on the CDN, Part 3/4 = 13/10 talks of 3 |
 | 4. Media | `npm run push-assets` | Upload staged files to Hugging Face, rewrite references and remove uploaded copies. Uses `HF_TOKEN` in `.env.local`. |
 | 5. Push | `npm run push-exam -- --dry`, then `npm run push-exam` (or `-- <form>` for one paper) | Each set becomes `listening/{setId}` or `exercises/{setId}` with `exam: <form>`, plus `examManifests/{form}` and the bundle `exam/{form}` the app loads ([decision 0011](../../../docs/decisions/0011-exam-sets-as-library-items.md)). Unchanged papers are skipped; a stop at the write budget is resumed by running it again. |
@@ -23,7 +23,7 @@ Re-running step 1 overwrites the JSON and drops `audio` fields → always re-run
 afterwards (it skips mp3 files that already exist locally, only re-measures). `push-assets` deletes the local
 copies, so after step 4 it generates them again.
 
-A second importer, `scripts/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]`,
+A second importer, `scripts/prepare-content/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]`,
 reads an authorized review export and downloads its original media. Name the paper `<year>-test-<n>` (`2026-test-11`), never after the course or the source; a set id is `<form>-p<part>-<first question>`. An exam set or question carries no `explanation` field: the source's answer explanation is used only to build `script` and is not stored. A paper is identified by its form id (the file name); a rerun may overwrite an existing file only when its year matches.
 
 ## Step 1 — adapt the importer to the new PDF

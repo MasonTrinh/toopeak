@@ -1,5 +1,5 @@
 // What the angry chicken does, as pure rules: which situation an answer is, which line is drawn for it and what of it
-// shows. Used by web/features/chicken and checked by scripts/test-angry-chicken.mjs.
+// shows. Used by web/features/chicken and checked by scripts/tests/test-angry-chicken.mjs.
 import { SPOKEN_LINES } from './lines.js';
 
 /** The setting that hides the chicken. The other values are HEAT of lines.js, the keys of SPOKEN_LINES. */

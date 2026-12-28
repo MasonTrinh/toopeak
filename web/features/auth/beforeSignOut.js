@@ -1,5 +1,5 @@
 // Work that still needs the signed-in learner, run just before sign-out (e.g. a delete waiting for its Undo time).
-// No React: scripts/test-help-chat.mjs runs it.
+// No React: scripts/tests/test-help-chat.mjs runs it.
 
 // PROVISIONAL: long enough for one request, short enough that signing out does not feel stuck.
 const LONGEST_WAIT_MS = 2000;

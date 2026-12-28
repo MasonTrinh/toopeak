@@ -1,6 +1,6 @@
 // Pulls every page of /progress/changes and merges them into one partial store, so the sync engine
 // sees all of it at once (it pushes every key the pulled store lacks on a fresh sync).
-// Pure: `fetchPage` is passed in, so this runs without the network (scripts/test-progress-engine.mjs).
+// Pure: `fetchPage` is passed in, so this runs without the network (scripts/tests/test-progress-engine.mjs).
 
 import { mergeDay } from '@toopeak/shared/progress/merge.js';
 

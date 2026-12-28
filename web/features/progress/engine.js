@@ -1,5 +1,5 @@
 // Progress SYNC ENGINE: pure logic, no React, no Firebase. `pull` / `push` are passed
-// in, so it is testable with an in-memory fake cloud (scripts/test-progress-engine.mjs).
+// in, so it is testable with an in-memory fake cloud (scripts/tests/test-progress-engine.mjs).
 //
 // Model: the LOCAL store (localStorage) is what renders; the cloud shares it between devices.
 //   - Each edit stamps `at` (per entry) and marks it "dirty" (not uploaded yet).

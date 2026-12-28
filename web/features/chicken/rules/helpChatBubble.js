@@ -1,5 +1,5 @@
 // When the chicken's button speaks on its own, and what it says: a greeting by time of day or an offer to help. Rare on
-// purpose. No React: scripts/test-help-chat-bubble.mjs runs it.
+// purpose. No React: scripts/tests/test-help-chat-bubble.mjs runs it.
 import {
   GUEST_HELP_REMINDERS,
   HELP_REMINDERS,

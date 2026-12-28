@@ -101,7 +101,7 @@ Then check the smaller conventions (the full list, with reasons, is [docs/code-r
 - **No import cycles between files.** The allowed direction across auth and progress is
   `progress/ProgressProvider` → `auth/AuthProvider` → `progress/localStore`. Adding an edge back from
   `localStore` or `merge` closes the loop — reject it.
-- **`merge.js` imports nothing.** `scripts/test-merge.mjs` runs it under bare `node`. Keep this module runnable under Node.
+- **`merge.js` imports nothing.** `scripts/tests/test-merge.mjs` runs it under bare `node`. Keep this module runnable under Node.
 
 ---
 

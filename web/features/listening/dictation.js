@@ -7,7 +7,7 @@
 // work it out by ear. Each check opens just one more word, the first wrong one.
 // Type it right, check again, and the next one opens. No need to give up the line.
 
-// The .js extension is REQUIRED: scripts/test-dictation.mjs runs this file with
+// The .js extension is REQUIRED: scripts/tests/test-dictation.mjs runs this file with
 // plain `node`, and Node ESM does not guess extensions like webpack does.
 import { CHOICES } from './listeningRules.js';
 

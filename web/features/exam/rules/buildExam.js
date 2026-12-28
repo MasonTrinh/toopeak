@@ -1,6 +1,6 @@
 // Builds an exam run from a paper. No React; tested by: npm run test:exam.
 
-// No `@/` imports here: `node` also runs this file directly from scripts/test-exam.mjs, and Node ESM has no such alias.
+// No `@/` imports here: `node` also runs this file directly from scripts/tests/test-exam.mjs, and Node ESM has no such alias.
 import { formQuestions, sectionSeconds } from '@toopeak/shared/exam/paper.js';
 import { SECTIONS, partSpec, partTitle } from '@toopeak/shared/exam/parts.js';
 

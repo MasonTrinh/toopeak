@@ -1,0 +1,51 @@
+// Item library + lesson lists: every lesson rebuilds, and reordering / moving items is safe.
+//   node scripts/tests/test-content-library.mjs
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
+import { buildDayFiles, readDayIndex, readLibrary, readManifest } from '../lib/content.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const lib = readLibrary(ROOT);
+const slugs = readDayIndex(ROOT);
+
+// 1) Every lesson in days.json has a manifest, and every manifest id is in the library.
+const files = Object.fromEntries(slugs.map((slug) => [slug, buildDayFiles(lib, readManifest(ROOT, slug))]));
+const manifests = readdirSync(path.join(ROOT, 'content', 'days')).filter((file) => file.endsWith('.json'));
+assert.deepEqual(manifests.sort(), slugs.map((slug) => slug + '.json').sort(), 'content/days/ khớp content/days.json');
+const displayNumbers = new Map();
+for (const slug of slugs) {
+  const { day } = files[slug];
+  assert.equal(day.slug, slug, 'Sai slug trong content/days/' + slug + '.json');
+  assert.ok(Number.isInteger(day.no) && day.no > 0, slug + ' thiếu số buổi hợp lệ');
+  assert.ok(!displayNumbers.has(day.no), `Trùng Ngày ${day.no}: ${displayNumbers.get(day.no)} và ${slug}`);
+  displayNumbers.set(day.no, slug);
+}
+
+// 2) Ids are usable as Firestore doc names (no "/", not empty) in EVERY collection.
+for (const [collection, items] of lib) {
+  for (const id of items.keys()) assert.ok(id && !id.includes('/') && id !== '.' && id !== '..' && id.length <= 400, `${collection}: id không hợp lệ "${id}"`);
+}
+
+// 3) No orphans: a library item no lesson uses would never reach a learner.
+const used = new Map();
+for (const slug of slugs) for (const [c, s] of Object.entries(readManifest(ROOT, slug).sections)) for (const id of s.items) used.set(`${c}/${id}`, (used.get(`${c}/${id}`) || 0) + 1);
+const orphans = [...lib].flatMap(([c, items]) => [...items.keys()].filter((id) => !used.has(`${c}/${id}`)).map((id) => `${c}/${id}`));
+assert.deepEqual(orphans, [], `item mồ côi: ${orphans.slice(0, 5).join(', ')}`);
+
+// 4) Reordering theory only changes order, loses nothing; a moved block shows up in its new lesson.
+const a = readManifest(ROOT, 'day-4'); // 10 theory blocks
+const reversed = { ...a, sections: { ...a.sections, theory: { ...a.sections.theory, items: [...a.sections.theory.items].reverse() } } };
+const before = files['day-4'].theory.items.map((i) => i.id);
+const after = buildDayFiles(lib, reversed).theory.items.map((i) => i.id);
+assert.deepEqual(after, [...before].reverse());
+const moved = a.sections.theory.items[0];
+const b = readManifest(ROOT, 'day-5');
+const day5 = buildDayFiles(lib, { ...b, sections: { ...b.sections, theory: { ...b.sections.theory, items: [...b.sections.theory.items, moved] } } });
+assert.equal(day5.theory.items.at(-1).id, moved, 'khối chuyển sang buổi khác xuất hiện ở cuối');
+
+// 5) An id pointing to a missing item fails loudly, not silently.
+assert.throws(() => buildDayFiles(lib, { ...a, sections: { theory: { items: ['không-có'] } } }), /không có trong thư viện/);
+
+const total = [...lib.values()].reduce((n, m) => n + m.size, 0);
+console.log(`✓ thư viện: ${total} item, ${slugs.length} buổi dựng được, đảo thứ tự / chuyển buổi đúng, không mồ côi, id hợp lệ`);

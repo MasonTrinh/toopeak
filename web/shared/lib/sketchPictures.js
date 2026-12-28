@@ -1,4 +1,4 @@
-// Every chicken picture with its marker sketch (scripts/draw-sketch-pictures.mjs draws them, in the same size).
+// Every chicken picture with its marker sketch (scripts/pictures/draw-sketch-pictures.mjs draws them, in the same size).
 // `new URL` gives the address alone: an import would bring a blurred preview too, and the picture's own serves both.
 import facesAsleep from '@/public/brand/chick-faces/asleep.webp';
 import facesCrying from '@/public/brand/chick-faces/crying.webp';

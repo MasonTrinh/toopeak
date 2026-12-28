@@ -30,7 +30,7 @@ Example: a learner takes all of one test.
 7. `finish` builds the attempt with `newAttempt`, counts correct answers and calls `saveAttempt` ([progressActions](../../web/features/progress/progressActions.js)). It goes to the `exams` bucket in localStorage, keyed by submit time; with cloud sync on, also to `progress/{uid}/exams/{attemptId}` (see [progress sync](progress-sync.md)).
 8. Results show. The question objects for review are kept in React state only.
 
-Publishing is a separate path: `content/exam/<form>.json` → [push-exam](../../scripts/push-exam.mjs) → `listening/` and `exercises/` set items, `exam/{form}`, `examManifests/{form}`.
+Publishing is a separate path: `content/exam/<form>.json` → [push-exam](../../scripts/publish/push-exam.mjs) → `listening/` and `exercises/` set items, `exam/{form}`, `examManifests/{form}`.
 See [publishing](../how-to/publishing.md), [data model](../data-model.md) and [decision 0011](../decisions/0011-exam-sets-as-library-items.md).
 
 ## Rules
@@ -106,4 +106,4 @@ See [publishing](../how-to/publishing.md), [data model](../data-model.md) and [d
 | Picker, results, review | [components/](../../web/features/exam/components/ExamPicker.js) | `npm run build` |
 | Shared question cards and layout | [QuestionCards](../../web/features/questions/QuestionCards.js), [QuestionStage](../../web/features/questions/QuestionStage.js) (also used by [listening](listening.md) and [exercises](exercises.md)) | `npm test`, `npm run build` |
 | Exam API | [contentRoutes](../../server/src/routes/app/contentRoutes.js), [contentRepository](../../server/src/repositories/contentRepository.js) | `npm run test:server` |
-| Push data shape | [push-exam](../../scripts/push-exam.mjs), [examItems](../../scripts/lib/examItems.mjs) | `npm test`, then `npm run push-exam -- --dry` (reads Firestore) |
+| Push data shape | [push-exam](../../scripts/publish/push-exam.mjs), [examItems](../../scripts/lib/examItems.mjs) | `npm test`, then `npm run push-exam -- --dry` (reads Firestore) |

@@ -30,7 +30,7 @@ Site events (Tet, Christmas…) are drawn for the classic design only, so with a
 
 - The default is not a choice: it is neither saved in the cookie nor sent to the account.
 - The landing page search engines read is the Whiteboard one. The classic one needs the cookie `toeic900-design=classic`.
-- Every chicken picture has a second drawing in `web/public/brand/sketch/`, made by `scripts/draw-sketch-pictures.mjs`. A new
+- Every chicken picture has a second drawing in `web/public/brand/sketch/`, made by `scripts/pictures/draw-sketch-pictures.mjs`. A new
   picture needs the script and a line in `web/shared/lib/sketchPictures.js`.
 - Fonts: Source Sans 3 to read and Shantell Sans for handwriting (both SIL OFL, self-hosted, Vietnamese included).
 - Download of `/lessons` on a first visit, compressed: Whiteboard 304 KB of scripts, 68 KB of styles, 121 KB of fonts;

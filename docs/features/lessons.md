@@ -34,7 +34,7 @@ Example: a signed-in learner opens the lesson list, picks lesson 21 (`day-21`) a
 9. When progress changes, `DayProvider` recomputes the percent with [summarize](../../web/features/lesson/rules/summarize.js) and calls `setDayPercent`.
 10. [useDayPercent](../../web/features/customer/useDayPercent.js) updates state at once (kept in localStorage by [localCustomer](../../web/features/customer/localCustomer.js)) and sends `PATCH /customers/{uid}` after 4 s of quiet. See [accounts](accounts.md) and [progress sync](progress-sync.md).
 
-Publishing writes these documents and clears Redis: [push-content](../../scripts/push-content.mjs). See the [data model](../data-model.md) and [Redis content cache](../redis-content-cache.md).
+Publishing writes these documents and clears Redis: [push-content](../../scripts/publish/push-content.mjs). See the [data model](../data-model.md) and [Redis content cache](../redis-content-cache.md).
 
 ## Rules
 

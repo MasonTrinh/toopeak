@@ -4,7 +4,7 @@
 //
 // Layered rather than one ready-made scene so each piece has its own position, size
 // and speed, and one can be replaced without redoing the picture. Artwork from
-// lottiefiles.com, passed through scripts/prep-lottie.mjs to drop extra layers and
+// lottiefiles.com, passed through scripts/pictures/prep-lottie.mjs to drop extra layers and
 // recolour to the festive palette.
 //
 // TWO layers, split on purpose:

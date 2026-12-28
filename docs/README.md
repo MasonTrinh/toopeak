@@ -31,7 +31,7 @@ API: https://api.toopeak.meanhoang.io.vn/
 | Add UI text | the component: plain English, no translation step ([decision 0012](decisions/0012-english-only-ui.md)) | `npm run build` |
 | Change progress or sign-in | [Sync flow](data-model.md), [provider](../web/features/progress/ProgressProvider.js), [engine](../web/features/progress/engine.js) | `npm run test:merge`, `npm run test:progress-shape`, `npm run test:progress-engine` |
 | Change score and profile | [Score formula](../packages/shared/score.js), [profile API calls](../web/adapters/resources/customer.js), [leaderboard rules](../server/src/rules/leaderboardRules.js) | `npm run test:score`, check as a guest and while switching accounts |
-| Change word lookup and saved words | [Lookup rules](../packages/shared/words.js), [word routes](../server/src/controllers/wordController.js), [word services](../server/src/services/word/lookUpWordInSentence.js), [lookup limit](../server/src/middleware/limitWordLookupsPerMinute.js), [API keys](../server/src/controllers/apiKeyController.js), [web lookup call](../web/adapters/resources/words.js), [web API key call](../web/adapters/resources/apiKeys.js), [in-app guide](../web/features/extension/ExtensionGuideScreen.js), [browser extension](../extension/README.md), [public contract](../server/openapi.public.yaml) | `node scripts/test-words.mjs`, `npm run test:server` |
+| Change word lookup and saved words | [Lookup rules](../packages/shared/words.js), [word routes](../server/src/controllers/wordController.js), [word services](../server/src/services/word/lookUpWordInSentence.js), [lookup limit](../server/src/middleware/limitWordLookupsPerMinute.js), [API keys](../server/src/controllers/apiKeyController.js), [web lookup call](../web/adapters/resources/words.js), [web API key call](../web/adapters/resources/apiKeys.js), [in-app guide](../web/features/extension/ExtensionGuideScreen.js), [browser extension](../extension/README.md), [public contract](../server/openapi.public.yaml) | `node scripts/tests/test-words.mjs`, `npm run test:server` |
 | Change games or dictation | [Practice rules](../web/features/game/rules/practice.js), [dictation grading](../web/features/listening/dictation.js) | `npm run test:blocks`, `npm run test:blast-motion`, `npm run test:dictation`. `npm run test:practice` needs Day 10 data |
 | Change lesson loading or Phases | [Lesson API](../web/features/lesson/state/loadLesson.js), [content API calls](../web/adapters/resources/content.js), [Phases](../web/features/lesson/rules/phases.js) | `npm run test:content-library` checks the source, `npm run test:lesson-phases` checks the built views |
 | Change the exam | [Exam room](features/exam-room.md), [paper assembly](../web/features/exam/rules/buildExam.js), [times and the list](../packages/shared/exam/paper.js), [Part rules](../packages/shared/exam/parts.js) | `npm run test:exam-summary`; `npm run test:exam` needs the private papers. Try one Part, submit and review |
@@ -46,8 +46,8 @@ API: https://api.toopeak.meanhoang.io.vn/
 - **Docs**: `npm run test:docs` checks Markdown file link targets, npm script names and Node script paths. When you rename a file or command, update the links in the docs and agent instructions.
 
 Both suites print the command to rerun each failing test and exit non-zero on failure.
-Register a new test in the [runner](../scripts/check.mjs) according to the data it needs.
-`scripts/test-day-N.mjs` files are picked up automatically. Logic tests should use small fixtures of their own.
+Register a new test in the [runner](../scripts/tests/check.mjs) according to the data it needs.
+`scripts/tests/lessons/test-day-N.mjs` files are picked up automatically. Logic tests should use small fixtures of their own.
 
 ## Tracing problems
 

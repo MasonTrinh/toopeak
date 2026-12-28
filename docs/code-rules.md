@@ -20,7 +20,7 @@ Short on purpose. Each rule exists because the opposite was written once and had
 | After moving a file, fix the paths written in comments too. | Imports break loudly; comments rot silently. | **check** (a path in a comment must exist) |
 
 Move files with `npm run move -- moves.json --apply`: it rewrites imports and Markdown links for you (see the top of
-`scripts/move-files.mjs`). Move first, commit, then edit.
+`scripts/tooling/move-files.mjs`). Move first, commit, then edit.
 
 ## API server (`server/src/`)
 

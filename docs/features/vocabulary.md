@@ -95,11 +95,11 @@ A Day's cards and table make no vocabulary request. Their words come with the Da
 
 - Looks like: removing a starred saved word leaves its star. `remove` calls only `saveWord(id, null)`, and `starredList` then lists the `my-…` id as a lesson id (checked with Node). After re-opening Starred, the count is one too high and that page is one row short.
 - The same count problem happens for any starred lesson id that no longer exists.
-- Looks like: the default voice generator writes MP3s to `public/assets/` at the repo root ([voice-neural.py](../../scripts/voice-neural.py)), but `push-assets` uploads from `web/public/assets/` ([media.mjs](../../scripts/lib/media.mjs)).
+- Looks like: the default voice generator writes MP3s to `public/assets/` at the repo root ([voice-neural.py](../../scripts/voice/voice-neural.py)), but `push-assets` uploads from `web/public/assets/` ([media.mjs](../../scripts/lib/media.mjs)).
 - The default generator writes `voice` into the generated `content/<slug>/vocabulary.json`. Copy it into the library by hand, or a rebuild drops it.
 - The All count comes from lesson counts, not from the collection. If the two differ, the last pages are wrong.
 - A Day's known progress counts `known / total`. A Day with no words would divide by zero on the cards screen.
-- `scripts/test-saved-cards.mjs` and `test-vocabulary-numbers.mjs` cover the pure rules only. No automated check found for the screens.
+- `scripts/tests/test-saved-cards.mjs` and `test-vocabulary-numbers.mjs` cover the pure rules only. No automated check found for the screens.
 
 ## Where to change what
 
@@ -111,4 +111,4 @@ A Day's cards and table make no vocabulary request. Their words come with the Da
 | Word API, fields sent, limits | `server/src/{routes/app/contentRoutes.js,controllers/contentController.js,services/content,schemas/contentSchema.js,rules/contentRules.js}`, `web/adapters/resources/vocabulary.js` | `npm run test:server`, `npm run lint:server` |
 | Cache keys for words | `server/src/repositories/contentRepository.js`, `packages/shared/contentCache.js` | `npm run test:content-cache` |
 | Audio playback | `web/shared/ui/molecules/Speak.js` | `npm run test:ui-kit`, `npm run build` |
-| Audio generation | `scripts/voice-vocab.mjs`, `scripts/voice-neural.py` | `npm run check:content` |
+| Audio generation | `scripts/voice/voice-vocab.mjs`, `scripts/voice/voice-neural.py` | `npm run check:content` |

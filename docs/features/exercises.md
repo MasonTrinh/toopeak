@@ -36,7 +36,7 @@ A rewrite set takes steps 1-3, then renders `RewriteCard`. It saves nothing.
 
 **Set type**
 - A set is a rewrite set only when no question in it has `options` ([exerciseRules](../../web/features/exercises/exerciseRules.js)). Sets store no `kind` or `mode`.
-- The content validator wants every exercise question to have `text` and `answer`, `part` to be 5, 6, 7 or absent, and a choice answer to be one of its options ([validate-content](../../scripts/validate-content.mjs)).
+- The content validator wants every exercise question to have `text` and `answer`, `part` to be 5, 6, 7 or absent, and a choice answer to be one of its options ([validate-content](../../scripts/prepare-content/validate-content.mjs)).
 
 **Grouping** (`questionGroups`)
 - Only adjacent questions group. The key is Part plus audio URL (Parts 3-4) or Part plus the whole `passage` object (every other Part).

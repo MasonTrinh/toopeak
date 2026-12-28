@@ -52,7 +52,7 @@ Project settings → Service accounts → Generate new private key, saved as
 
 **Exams** use `npm run import-exam`, `npm run voice-exam -- <form>` and
 `npm run push-assets`. To import an authorized review export instead, run
-`node scripts/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]`. Check `npm run push-exam -- --dry` before `npm run push-exam`.
+`node scripts/prepare-content/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]`. Check `npm run push-exam -- --dry` before `npm run push-exam`.
 Both read Firestore. The live command writes each changed paper as its set items, its
 `examManifests/{form}` and its bundle `exam/{form}` ([decision 0011](../decisions/0011-exam-sets-as-library-items.md)),
 skips unchanged papers, and deletes remote papers missing locally (with their items), plus legacy `exam-papers`
@@ -91,7 +91,7 @@ It uses Samantha (US) and Daniel (UK) and updates the vocabulary library directl
 ## Angry chicken voice
 
 The lines are in `packages/shared/angryChicken/lines.js`; the recording of a line is `mascot/voice/<line ID>.mp3` in the
-media dataset. `scripts/voice-chicken.mjs` needs `ffmpeg`, the `hf` CLI, `GEMINI_API_KEY` and `HF_TOKEN` in `.env.local`.
+media dataset. `scripts/voice/voice-chicken.mjs` needs `ffmpeg`, the `hf` CLI, `GEMINI_API_KEY` and `HF_TOKEN` in `.env.local`.
 
 ```bash
 npm run voice-chicken                # preview, sends nothing

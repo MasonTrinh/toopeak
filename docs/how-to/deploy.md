@@ -56,7 +56,7 @@ workflow **Deploy**, which runs on a version tag; nothing runs `npm test` on a p
 | Lessons, exams, vocabulary | `npm run push-content`, `push-exam` (they also clear the Redis cache) | by hand | owner, needs `.cache/firebase-admin.json` |
 | Media (audio, images) | `npm run push-assets` to the Hugging Face dataset | by hand | owner, needs `HF_TOKEN` |
 | One-off data fixes | `scripts/commands/<name>/`, each with a dry run first | by hand, after the web and API deploy | owner |
-| Browser extension | `scripts/build-extension-zip.mjs`; installed from the zip on the site | by hand: rebuild and reload | owner |
+| Browser extension | `scripts/tooling/build-extension-zip.mjs`; installed from the zip on the site | by hand: rebuild and reload | owner |
 
 **Do not add a second Vercel project for the same folder.** Running `vercel pull --yes` or `vercel deploy --yes` in a
 folder that is not linked creates a new project named after the folder and connects it to the repository, and then

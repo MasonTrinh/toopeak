@@ -67,7 +67,7 @@ Top list:
 - Allowed keys: `name`, `photo`, `score`, `updatedAt`, `lastPhase`, `palette`, `design`, `dayPercent`.
 - If the resulting doc has a `score`: `name` is a 1 to 60 character string and `score` is an integer from 0 to 100000.
 - So an owner can still write any score in that range straight to Firestore.
-- The old `leaderboard/{uid}` block is still there for [migrate-customer.mjs](../../scripts/migrate-customer.mjs).
+- The old `leaderboard/{uid}` block is still there for [migrate-customer.mjs](../../scripts/commands/migrate-customer/index.mjs).
 
 ## Trade-offs
 

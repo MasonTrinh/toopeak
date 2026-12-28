@@ -72,7 +72,7 @@ shares the menu and has its own [BoardLessonList](../../web/features/lesson/comp
 - Whiteboard boxes get their frame from `border-image:var(--wb-frame)` on a 1px border; the frame pictures are tokens, one per
   colour, light and dark. Handwriting (`--wb-hand`) is only for numbers, marked words and the chicken.
 - Whiteboard shows every chicken picture as a marker sketch: components ask [useDrawnPicture](../../web/shared/lib/pictureStyle.js).
-  A new or changed picture needs `node scripts/draw-sketch-pictures.mjs` and a line in [sketchPictures.js](../../web/shared/lib/sketchPictures.js).
+  A new or changed picture needs `node scripts/pictures/draw-sketch-pictures.mjs` and a line in [sketchPictures.js](../../web/shared/lib/sketchPictures.js).
 - In Playful Pop the page takes the colour of the work (`body:has(…)` in `pop.css`): flashcards yellow, reading and
   exercises orange, listening the palette colour, games blue, a running exam pink. Text straight on the page uses `--page-ink`.
 - Main links: [mainLinks.js](../../web/features/navigation/mainLinks.js), drawn by [TileLinks](../../web/features/navigation/TileLinks.js), also on the landing page. On a phone they are a bar at the bottom, hidden on work
@@ -107,7 +107,7 @@ Palettes and tokens
 - A site event (classic design only) keeps the learner's brand colour and changes backgrounds, surfaces and scenery ([site-events](site-events.md)).
 - [tokens.css](../../web/styles/tokens.css) has two tiers: raw values, then meaningful aliases (`--bg`, `--text`, `--brand`). Its comment says components use only the second.
 - Dark values apply under `prefers-color-scheme: dark`. A `[data-theme]` attribute would override it, but no code sets one.
-- [test:ui-kit](../../scripts/test-ui-kit.mjs) rejects hex colour strings in `web/features` and `web/app` JS, with a short allow list that includes `palettes.js`.
+- [test:ui-kit](../../scripts/tests/test-ui-kit.mjs) rejects hex colour strings in `web/features` and `web/app` JS, with a short allow list that includes `palettes.js`.
 
 Saving
 

@@ -86,6 +86,6 @@ A pasted room link shows a title, a description and a picture in Messenger, Zalo
 | Words on the picture | [storyText.js](../../web/features/share/rules/storyText.js) | `npm run test:share` |
 | The dare, the board's lines, the invitation | [friendLink.js](../../packages/shared/angryChicken/lines/friendLink.js) | `npm run test:share` |
 | The preview's words | [linkPreview.js](../../web/features/share/rules/linkPreview.js) | `npm run test:share` |
-| The preview's pictures | [make-share-link-pictures.mjs](../../scripts/make-share-link-pictures.mjs) | run it, look at the three files |
+| The preview's pictures | [make-share-link-pictures.mjs](../../scripts/pictures/make-share-link-pictures.mjs) | run it, look at the three files |
 | The drawing | [storyPicture.js](../../web/features/share/rules/storyPicture.js) with [canvasShapes.js](../../web/features/share/rules/canvasShapes.js), colours `--story-*` in [tokens.css](../../web/styles/tokens.css) | open the sheet |
 | A new face | the same file name in `web/public/brand/chick-stories/` (760 px wide, transparent) as in `chick-faces/` | `npm run test:share` |

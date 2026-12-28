@@ -1,8 +1,8 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { realpathSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'));
-const files = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'web/features/README.md', 'web/shared/README.md',
+const files = ['README.md', 'AGENTS.md', 'CLAUDE.md', '.codex/workflow.md', 'web/features/README.md', 'web/shared/README.md',
   'web/adapters/README.md', 'server/README.md', 'extension/README.md'];
 for (const folder of ['docs', '.claude/skills']) {
   for (const name of readdirSync(folder, { recursive: true })) {
@@ -11,6 +11,14 @@ for (const folder of ['docs', '.claude/skills']) {
 }
 
 const errors = [];
+for (const skill of readdirSync('.claude/skills')) {
+  const source = join('.claude/skills', skill, 'SKILL.md');
+  if (!existsSync(source)) continue;
+  const entry = join('.agents/skills', skill, 'SKILL.md');
+  if (!existsSync(entry) || realpathSync(entry) !== realpathSync(source)) {
+    errors.push(entry + ' must link to ' + source);
+  }
+}
 for (const file of files) {
   const lines = readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {

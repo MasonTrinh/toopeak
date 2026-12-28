@@ -90,6 +90,7 @@ function addedLinesByFile(base) {
     }
   }
   for (const untracked of git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean)) {
+    if (!CODE_FILE.test(untracked)) continue;
     added.set(untracked, new Set(readLines(untracked).map((_, index) => index + 1)));
   }
   for (const path of added.keys()) {

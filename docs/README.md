@@ -2,6 +2,7 @@
 
 After [setup](how-to/run-locally.md), run `npm test` to check the code on a new machine.
 Pick the row closest to your change to find where to start and what to check next.
+For Codex skills and task handoffs, see the [Codex workflow](../.codex/workflow.md).
 
 Production site: https://toopeak.meanhoang.io.vn/ (the browser extension's `APP_URL` and `host_permissions` point here).
 API: https://api.toopeak.meanhoang.io.vn/

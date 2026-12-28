@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Transcribes audio with whisper.cpp running fully on this machine: no API calls, no cost.
 //
-//   node scripts/transcribe.mjs day-1              transcribe every question that has no transcript
-//   node scripts/transcribe.mjs day-1 --set hw1    one set only
-//   node scripts/transcribe.mjs day-1 --force      redo questions that already have one
+//   node scripts/prepare-content/transcribe.mjs day-1              transcribe every question that has no transcript
+//   node scripts/prepare-content/transcribe.mjs day-1 --set hw1    one set only
+//   node scripts/prepare-content/transcribe.mjs day-1 --force      redo questions that already have one
 //
 // Results are written straight into content/library/listening/<slug>.json:
 //   Dictation usually stores a string. Choice questions and Part 2 may store the split
@@ -21,7 +21,7 @@ import { setPathFromId } from '../../packages/shared/setPath.js';
 import { choicesOf, isGradable } from '../../web/features/listening/listeningRules.js';
 
 const run = promisify(execFile);
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 // Default set inside the script: an npm script cannot set env variables as
 // `VAR=x command` on Windows (cmd.exe does not understand that syntax).
@@ -91,7 +91,7 @@ function splitChoices(text, letters, withQuestion) {
 async function main() {
   const [slug, ...rest] = process.argv.slice(2);
   if (!slug) {
-    console.error('Cách dùng: node scripts/transcribe.mjs <day-slug> [--set <code>] [--force]');
+    console.error('Cách dùng: node scripts/prepare-content/transcribe.mjs <day-slug> [--set <code>] [--force]');
     process.exit(1);
   }
   const force = rest.includes('--force');

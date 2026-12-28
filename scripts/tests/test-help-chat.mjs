@@ -1,5 +1,5 @@
 // Acceptance checks for the help chat on the web: what one question does to the conversation, the message of every
-// failure and when the chat is hidden.   node scripts/test-help-chat.mjs
+// failure and when the chat is hidden.   node scripts/tests/test-help-chat.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ABSOLUTELY_BANNED_PATTERNS, SWEAR_PATTERNS } from '../../packages/shared/angryChicken/bannedWords.js';

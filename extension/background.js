@@ -3,7 +3,7 @@
 // does. The key never leaves this file and the popup.
 importScripts('config.js');
 
-// Same rule as wordId() in packages/shared/words.js (scripts/test-words.mjs checks they agree).
+// Same rule as wordId() in packages/shared/words.js (scripts/tests/test-words.mjs checks they agree).
 const wordId = (text) => 'my-' + text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 chrome.runtime.onInstalled.addListener(() => {

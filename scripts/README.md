@@ -19,11 +19,11 @@ The order and the warnings are in [publishing](../docs/how-to/publishing.md).
 | `npm run transcribe` | Transcribe audio with whisper.cpp | local | |
 | `npm run voice-vocab` | Vocabulary audio | local | |
 | `npm run migrate-content` | Move a prepared lesson folder into the library | local | `--dry` |
-| `npm run doc-sync` | List the docs that mention code this branch changed (`scripts/doc-sync.mjs`) | nothing | |
+| `npm run doc-sync` | List the docs that mention code this branch changed (`scripts/tooling/doc-sync.mjs`) | nothing | |
 | `npm run build-content` | Rebuild `content/<slug>/` views | local | |
 | `npm run validate` | Check lessons | local | |
 | `npm run import-exam` | Build the ETS full test from its source | local | |
-| `node scripts/import-exam-thaylong.mjs` | Import a review export as a paper | local | |
+| `node scripts/prepare-content/import-exam-thaylong.mjs` | Import a review export as a paper | local | |
 | `npm run voice-exam` | Listening audio for a paper | local | |
 | `npm run voice-chicken -- --record` | The angry chicken's lines, recorded, cut and checked (10 speech requests a day, one transcription request a line) | local (`.cache/chicken-voice/`) | no flag |
 | `npm run voice-chicken -- --upload` | Upload only the good chicken recordings to `mascot/voice/` | **remote** | no flag |
@@ -40,8 +40,8 @@ alone previews them. This holds on the machine that has `.cache/chicken-voice/`:
 
 | Command | What it does |
 | --- | --- |
-| `node scripts/migrate-progress.mjs` | Old per-lesson progress to the per-item layout |
-| `node scripts/migrate-customer.mjs` | Copy `leaderboard` to `customer` |
+| `node scripts/commands/migrate-progress/index.mjs` | Old per-lesson progress to the per-item layout |
+| `node scripts/commands/migrate-customer/index.mjs` | Copy `leaderboard` to `customer` |
 | `npm run migrate-api-keys` | Copy `extensionKeys` to `apiKeys` |
 
 `--delete-old` on these removes the old documents.
@@ -66,5 +66,5 @@ The first five start with `DRY_RUN = true` at the top of `index.mjs`; change it 
 | --- | --- |
 | `npm run dev` | Web and API together |
 | `npm run move` | Move files and fix imports and doc links (`--apply` to write) |
-| `node scripts/build-extension-zip.mjs` | Zip `extension/`; runs before `dev` and `build` |
-| `node scripts/prep-lottie.mjs` | Prepare event animation files |
+| `node scripts/tooling/build-extension-zip.mjs` | Zip `extension/`; runs before `dev` and `build` |
+| `node scripts/pictures/prep-lottie.mjs` | Prepare event animation files |

@@ -1,5 +1,5 @@
 // A vocabulary word's # is its position in the Day's list.
-//   node scripts/test-vocabulary-numbers.mjs
+//   node scripts/tests/test-vocabulary-numbers.mjs
 import assert from 'node:assert/strict';
 import { numberByPosition } from '../../packages/shared/vocabularyNumbers.js';
 import { assemble } from '../../web/features/lesson/rules/schema.js';

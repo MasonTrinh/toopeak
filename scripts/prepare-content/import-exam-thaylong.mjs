@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Import an authorized review export, without storing browser credentials.
-// node scripts/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]
+// node scripts/prepare-content/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]
 // Downloads original media locally; does not write to Firestore.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -12,8 +12,8 @@ import { isSamePaper } from '../lib/exam-paper-identity.mjs';
 const [input, formId, number] = process.argv.slice(2);
 assert.ok(input && /^[a-z0-9-]+$/.test(formId || '') &&
   (number === undefined || (Number.isInteger(Number(number)) && Number(number) > 0)),
-  'Usage: node scripts/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]');
-const root = path.resolve(import.meta.dirname, '..');
+  'Usage: node scripts/prepare-content/import-exam-thaylong.mjs <review.json> <form-id> [paper-number]');
+const root = path.resolve(import.meta.dirname, '..', '..');
 const output = path.join(root, 'content/exam', `${formId}.json`);
 const source = JSON.parse(await readFile(input, 'utf8'));
 const exam = source.result || source;

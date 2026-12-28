@@ -1,5 +1,5 @@
 // Phase 1 acceptance checks for the angry chicken: which line is said, what shows while audio plays, the banned
-// words and the recording player.   node scripts/test-angry-chicken.mjs
+// words and the recording player.   node scripts/tests/test-angry-chicken.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { HEAT, SPOKEN_LINES } from '../../packages/shared/angryChicken/lines.js';
@@ -210,7 +210,7 @@ console.log('✓ a prepared recording plays from memory; a failed or missing one
 assert.equal(IS_CHICKEN_VOICE_ON_BY_DEFAULT, false, 'no sound, so no mp3 request, until the learner switches it on');
 createVoicePlayer(() => assert.fail('no audio element, so no request, before a line is played')).stop();
 for (const file of ['web/features/chicken/components/ChickenReaction.js', 'web/shared/ui/molecules/ChickBubble.js']) {
-  const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
   assert.doesNotMatch(source, /Switch|SegmentedControl|<input|<select|children/, `${file}: no control in the reaction`);
 }
 console.log('✓ voice off by default; the reaction holds no control, both settings live in Settings → General');
@@ -274,7 +274,7 @@ assert.equal(dictationSituation({ status: 'empty', hadWrongAnswer: true }), null
 console.log('✓ dictation: a wrong check, then praise once it is right');
 
 // Match the cards: the line stands above the tiles, where it shows without scrolling.
-const matchGame = readFileSync(new URL('../web/features/game/match/MatchGame.js', import.meta.url), 'utf8');
+const matchGame = readFileSync(new URL('../../web/features/game/match/MatchGame.js', import.meta.url), 'utf8');
 assert.ok(matchGame.indexOf('"arcade-match-chick"') < matchGame.indexOf('"arcade-match-board"'), 'chicken above the board');
 console.log('✓ match: the chicken stands between the header and the tiles');
 

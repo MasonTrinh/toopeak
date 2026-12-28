@@ -1,6 +1,6 @@
 // Runs scripts/commands/add-listening-choices and then remove-content-unused-fields against an in-memory copy of the Firestore dump
 // (content/.backup/firestore-before-cleanup-*): no Firestore access. Checks reads, writes and the result.
-//   node scripts/test-cleanup-command.mjs
+//   node scripts/tests/test-cleanup-command.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';

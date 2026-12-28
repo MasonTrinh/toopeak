@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { crc32 } from 'node:zlib';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SOURCE = path.join(ROOT, 'extension');
 const OUTPUT = path.join(ROOT, 'web', 'public', 'extension', 'toopeak-extension.zip');
 const FOLDER = 'toopeak-extension'; // the folder the learner gets after unzipping

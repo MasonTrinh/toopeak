@@ -1,5 +1,5 @@
 // Firestore progress shape ⇄ the app's flat store.
-//   node scripts/test-progress-shape.mjs
+//   node scripts/tests/test-progress-shape.mjs
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { allKeys, docsFor, planPush, stateFromDocs } from '../../packages/shared/progress/shape.js';

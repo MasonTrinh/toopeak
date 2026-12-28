@@ -1,4 +1,4 @@
-// Lesson and test content (written by scripts/push-content.mjs and push-exam.mjs, never by the API).
+// Lesson and test content (written by scripts/publish/push-content.mjs and push-exam.mjs, never by the API).
 // Every learner reads the same docs, so each read goes through readThroughCache.js (memory, then the shared cache).
 
 import { FieldPath } from 'firebase-admin/firestore';

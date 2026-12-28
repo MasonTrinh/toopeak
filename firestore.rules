@@ -106,7 +106,7 @@ service cloud.firestore {
 
     // OLD LEADERBOARD: `leaderboard/{uid}`, renamed to `customer`. Kept ONLY while the old
     // web build is still running; delete this block and the collection once the new one is
-    // live (see scripts/migrate-customer.mjs --delete-old).
+    // live (see scripts/commands/migrate-customer/index.mjs --delete-old).
     match /leaderboard/{uid} {
       allow read: if true;
       allow delete: if request.auth != null && request.auth.uid == uid;

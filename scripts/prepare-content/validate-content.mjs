@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Checks content/<day>/*.json before it is trusted.
 //
-//   node scripts/validate-content.mjs           every lesson in days.json
-//   node scripts/validate-content.mjs day-1     one lesson
+//   node scripts/prepare-content/validate-content.mjs           every lesson in days.json
+//   node scripts/prepare-content/validate-content.mjs day-1     one lesson
 //
 // ERROR   = broken structure, the app will fail. Must fix.
 // WARNING = unreviewed machine-generated data, or something still missing.
@@ -15,7 +15,7 @@ import { mediaChecker } from '../lib/media.mjs';
 import { isRewriteSet } from '../../web/features/exercises/exerciseRules.js';
 import { DAY_PREFIX, setPathFromId } from '../../packages/shared/setPath.js';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SCHEMA_VERSION = 1;
 
 const errors = [];
@@ -202,7 +202,7 @@ async function validateDay(slug) {
 }
 
 // The views in content/<slug>/ must match the library before checking.
-execFileSync(process.execPath, ['scripts/build-content.mjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['scripts/prepare-content/build-content.mjs'], { stdio: 'inherit' });
 
 const index = await readJson('content/days.json');
 const targets = process.argv[2] ? [process.argv[2]] : index.days;

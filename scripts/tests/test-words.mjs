@@ -1,5 +1,5 @@
 // "My words" rules: what can be looked up, ids, context sentence, lossless Firestore round trip.
-//   node scripts/test-words.mjs
+//   node scripts/tests/test-words.mjs
 import assert from 'node:assert/strict';
 import { lookupText, sentenceAround, wordId } from '../../packages/shared/words.js';
 import { allKeys, docsFor, stateFromDocs } from '../../packages/shared/progress/shape.js';

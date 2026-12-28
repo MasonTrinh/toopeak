@@ -1,6 +1,6 @@
 // Prepares downloaded Lottie files for the event overlay.
 //
-//   node scripts/prep-lottie.mjs <event> [source-dir]   (default: ~/Downloads)
+//   node scripts/pictures/prep-lottie.mjs <event> [source-dir]   (default: ~/Downloads)
 //
 // Three jobs, run ONCE when importing files, not while the app runs:
 //   1. Unzip .lottie (really a zip file) to get the JSON inside.
@@ -253,7 +253,7 @@ function recolor(node, map, seen = { n: 0 }) {
 const event = process.argv[2];
 const RECIPES = EVENTS[event];
 if (!RECIPES) {
-  console.error(`Dùng: node scripts/prep-lottie.mjs <${Object.keys(EVENTS).join('|')}> [thư-mục-nguồn]`);
+  console.error(`Dùng: node scripts/pictures/prep-lottie.mjs <${Object.keys(EVENTS).join('|')}> [thư-mục-nguồn]`);
   process.exit(1);
 }
 

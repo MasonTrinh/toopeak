@@ -1,5 +1,5 @@
 // A set's URL path is its id without the Day prefix; the cleanup command removes a stored `code` only when it equals that.
-//   node scripts/test-set-path.mjs
+//   node scripts/tests/test-set-path.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { setPathFromId } from '../../packages/shared/setPath.js';

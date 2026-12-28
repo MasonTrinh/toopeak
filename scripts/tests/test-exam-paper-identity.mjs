@@ -1,5 +1,5 @@
 // An export of one paper must never replace a different paper (import-exam-thaylong.mjs).
-//   node scripts/test-exam-paper-identity.mjs
+//   node scripts/tests/test-exam-paper-identity.mjs
 import assert from 'node:assert/strict';
 import { isSamePaper } from '../lib/exam-paper-identity.mjs';
 

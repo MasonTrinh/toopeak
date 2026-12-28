@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node ../scripts/build-extension-zip.mjs",
+    "predev": "node ../scripts/tooling/build-extension-zip.mjs",
     "dev": "next dev",
-    "prebuild": "node ../scripts/build-extension-zip.mjs",
+    "prebuild": "node ../scripts/tooling/build-extension-zip.mjs",
     "build": "next build",
     "start": "next start"
   },

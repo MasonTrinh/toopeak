@@ -1,7 +1,7 @@
 // Clean Code rules as machine checks on the lines a branch ADDS (docs/code-rules.md, owner 2026-12-19).
 // Only added lines are checked, so old code does not block a change; every function a change writes must follow them.
 //
-//   node scripts/test-clean-code.mjs [--base <ref>]   (part of `npm test`)
+//   node scripts/tests/test-clean-code.mjs [--base <ref>]   (part of `npm test`)
 //     base: merge-base of HEAD and origin/main; the diff covers commits, staged and unstaged changes and new files.
 //     exit 0 = clean, 1 = findings. A real exception carries `// clean-code-ok: <reason>` on its line; the reviewer
 //     reads every such reason (.claude/ship-profile.md §11 reviewer).
@@ -19,8 +19,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 const CODE_FILE = /^(web|server|packages|extension|scripts)\/.+\.(js|mjs|jsx)$/;
-const TEST_FILE = /(\.test\.|\/test\/|scripts\/test-)/;
-const SKIPPED_FILE = /(^|\/)(node_modules|\.next[^/]*)\/|\.min\.js$|^scripts\/test-clean-code\.mjs$/;
+const TEST_FILE = /(\.test\.|\/test\/|scripts\/tests\/)/;
+const SKIPPED_FILE = /(^|\/)(node_modules|\.next[^/]*)\/|\.min\.js$|^scripts\/tests\/test-clean-code\.mjs$/;
 const MAX_GIT_OUTPUT_BYTES = 64 * 1024 * 1024; // a whole branch diff fits
 const ESCAPE = /\/\/\s*clean-code-ok:\s*\S/;
 const ALLOWED_NUMBERS = new Set(['0', '1', '2']);

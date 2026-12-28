@@ -1,5 +1,5 @@
 // An exam paper as library items (scripts/lib/examItems.mjs): what push-exam writes and what it may delete.
-//   node scripts/test-exam-items.mjs
+//   node scripts/tests/test-exam-items.mjs
 import assert from 'node:assert/strict';
 import { buildDayFiles } from '../lib/content.mjs';
 import {

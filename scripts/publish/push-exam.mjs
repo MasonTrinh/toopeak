@@ -37,7 +37,7 @@ import {
   staleExamItemPaths,
 } from '../lib/examItems.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const KEY_PATH = path.join(ROOT, '.cache', 'firebase-admin.json');
 const EXAM_DIR = path.join(ROOT, 'content', 'exam');
 const MAX_BYTES = 900_000; // Firestore rejects documents over 1 MB

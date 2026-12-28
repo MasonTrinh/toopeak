@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Redraws every chicken picture as a marker sketch for the Whiteboard design: wobbly ink lines, pale colour, slanted
 // strokes on top. Run it after a picture in web/public/brand changes, then look at the result.
-//   node scripts/draw-sketch-pictures.mjs
+//   node scripts/pictures/draw-sketch-pictures.mjs
 
 import { mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const BRAND = path.resolve(import.meta.dirname, '../web/public/brand');
+const BRAND = path.resolve(import.meta.dirname, '../../web/public/brand');
 const FOLDERS = ['chick-faces', 'chick-scenes', 'chick-big'];
 const SINGLE_FILES = ['chick-hello.webp'];
 const QUALITY = 84;

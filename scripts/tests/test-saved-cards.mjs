@@ -1,5 +1,5 @@
 // Saved words as a flashcard deck: the word list rule and the ?source= tab reader.
-//   node scripts/test-saved-cards.mjs
+//   node scripts/tests/test-saved-cards.mjs
 import assert from 'node:assert/strict';
 import {
   ALL,

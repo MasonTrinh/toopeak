@@ -2,12 +2,12 @@
 # Links the project to Vercel, pushes env vars from .env.local, then deploys.
 #
 #   vercel login          (once, opens the browser)
-#   bash scripts/setup-vercel.sh
+#   bash scripts/tooling/setup-vercel.sh
 #
 # Safe to run again: variables already on Vercel are not added twice.
 
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 ENV_FILE=".env.local"
 ENVIRONMENTS=(production preview development)

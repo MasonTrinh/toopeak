@@ -1,5 +1,5 @@
 // Acceptance checks for what the chicken's button says on its own: when, how often and the lines themselves.
-//   node scripts/test-help-chat-bubble.mjs
+//   node scripts/tests/test-help-chat-bubble.mjs
 import assert from 'node:assert/strict';
 import { ABSOLUTELY_BANNED_PATTERNS, SWEAR_PATTERNS } from '../../packages/shared/angryChicken/bannedWords.js';
 import { GUEST_HELP_REMINDERS, HEAT, HELP_REMINDERS, TIME_GREETINGS } from '../../packages/shared/angryChicken/lines.js';

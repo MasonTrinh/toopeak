@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const swc = require('next/dist/build/swc');
 await swc.loadBindings();
 
-const WEB = new URL('../web/', import.meta.url);
+const WEB = new URL('../../web/', import.meta.url);
 /** The learner's progress lives in the cloud; a screen only needs its shape to render. */
 const PROGRESS_STUB = `export const useProgress = () => ({ progress: { listen: {}, dictation: {}, vocab: {}, star: {} },
   ready: true, answer() {}, setDictation() {}, setVocab() {}, setStar() {} });`;

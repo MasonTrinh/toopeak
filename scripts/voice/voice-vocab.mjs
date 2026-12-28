@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generate static vocabulary audio. Default: Microsoft Edge neural voices
-// Aria (US) / Sonia (UK), via scripts/voice-neural.py.
+// Aria (US) / Sonia (UK), via scripts/voice/voice-neural.py.
 //   npm run voice-vocab -- day-10
 //   npm run voice-vocab -- --force day-10
 // Offline macOS fallback (legacy voices, explicitly selected):
@@ -13,7 +13,7 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 
 const run = promisify(execFile);
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const force = process.argv.includes('--force');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 
@@ -27,7 +27,7 @@ if (!process.argv.includes('--macos')) {
     process.exit(1);
   }
   try {
-    const { stdout } = await run(python, [path.join(ROOT, 'scripts', 'voice-neural.py'), ...args, ...(force ? ['--force'] : [])]);
+    const { stdout } = await run(python, [path.join(ROOT, 'scripts', 'voice', 'voice-neural.py'), ...args, ...(force ? ['--force'] : [])]);
     process.stdout.write(stdout);
   } catch (error) {
     console.error(error.stderr || error.message);

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Move old progress into the flat per-item store (see packages/shared/progress/shape.js).
 //
-//   node scripts/migrate-progress.mjs --dry          only print what would be written
-//   node scripts/migrate-progress.mjs                WRITE flat docs: vocabulary / answers / dictation / exams
-//   node scripts/migrate-progress.mjs --delete-old   remove the old data (per-lesson docs + `day`/`set` fields)
+//   node scripts/commands/migrate-progress/index.mjs --dry          only print what would be written
+//   node scripts/commands/migrate-progress/index.mjs                WRITE flat docs: vocabulary / answers / dictation / exams
+//   node scripts/commands/migrate-progress/index.mjs --delete-old   remove the old data (per-lesson docs + `day`/`set` fields)
 //
 // Old data comes in two forms:
 //   1. progress/{uid}/days/{slug}   one doc with everything for a lesson (vocab, star, listen, dictation, exams)
@@ -24,7 +24,7 @@ import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { EMPTY, mergeDay } from '../../../packages/shared/progress/merge.js';
 import { allKeys, docsFor, stateFromDocs } from '../../../packages/shared/progress/shape.js';
 
-const KEY_PATH = path.resolve(import.meta.dirname, '..', '.cache', 'firebase-admin.json');
+const KEY_PATH = path.resolve(import.meta.dirname, '..', '..', '..', '.cache', 'firebase-admin.json');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const deleteOld = args.includes('--delete-old');

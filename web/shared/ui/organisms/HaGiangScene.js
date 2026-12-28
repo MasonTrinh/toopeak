@@ -7,7 +7,7 @@
 //     flat shapes, not characters, and lottiefiles.com has no karst peaks, only
 //     Alpine snow mountains, which would look wrong.
 //   - The girl on a scooter, clouds, birds: artist-made Lottie, recoloured with
-//     `node scripts/prep-lottie.mjs ha-giang`.
+//     `node scripts/pictures/prep-lottie.mjs ha-giang`.
 //
 // ONE layer at z-index -1, BEHIND all content, like the 20/10 scene.
 // Pure decoration: reads no progress, knows nothing about TOEIC, so it is in `shared/`.

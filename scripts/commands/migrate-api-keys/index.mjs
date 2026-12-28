@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Rename the `extensionKeys` collection to `apiKeys` (the learner's key is the API key of the whole public API).
 //
-//   node scripts/migrate-api-keys.mjs --dry          only print what would be copied
-//   node scripts/migrate-api-keys.mjs                COPY extensionKeys/{uid} → apiKeys/{uid}
-//   node scripts/migrate-api-keys.mjs --delete-old   delete the old `extensionKeys` collection
+//   node scripts/commands/migrate-api-keys/index.mjs --dry          only print what would be copied
+//   node scripts/commands/migrate-api-keys/index.mjs                COPY extensionKeys/{uid} → apiKeys/{uid}
+//   node scripts/commands/migrate-api-keys/index.mjs --delete-old   delete the old `extensionKeys` collection
 //   add --credentials <path> when the service account key is not at .cache/firebase-admin.json
 //
 // Copy, not move: the API server deployed before this change reads `extensionKeys` until the new one is live, so
@@ -27,7 +27,7 @@ const credentialsArgument = args.indexOf('--credentials');
 const credentialsPath =
   credentialsArgument > -1
     ? path.resolve(args[credentialsArgument + 1])
-    : path.resolve(import.meta.dirname, '..', '.cache', 'firebase-admin.json');
+    : path.resolve(import.meta.dirname, '..', '..', '..', '.cache', 'firebase-admin.json');
 
 if (!existsSync(credentialsPath)) {
   console.error(`Missing service account key: ${credentialsPath}`);

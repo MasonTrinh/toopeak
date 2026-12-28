@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const walk = (dir) => readdirSync(dir).flatMap((name) => {
   if (name === 'node_modules' || name === '.next') return [];
   const full = path.join(dir, name);

@@ -5,7 +5,7 @@ This generator updates content/<slug>/vocabulary.json. Copy voice
 by word ID into content/library/vocabulary/ before uploading media or rebuilding.
 Setup: python3 -m venv .cache/voice-env
        .cache/voice-env/bin/pip install -r scripts/voice/requirements.txt
-Run:   .cache/voice-env/bin/python scripts/voice-neural.py [day-10 ...]
+Run:   .cache/voice-env/bin/python scripts/voice/voice-neural.py [day-10 ...]
 
 Output uses a new directory to avoid cached macOS audio. Existing recordings
 remain usable until every replacement in a lesson has succeeded. No runtime API.
@@ -19,7 +19,7 @@ from pathlib import Path
 import sys
 import edge_tts
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 VOICES = {'us': 'en-US-AriaNeural', 'uk': 'en-GB-SoniaNeural'}
 RATE = '-8%'
 CACHE = ROOT / '.cache' / 'neural-voice'

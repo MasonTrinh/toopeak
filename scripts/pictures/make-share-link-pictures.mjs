@@ -1,5 +1,5 @@
 // Makes the three pictures of a pasted room link (web/public/brand/share-links) from the story art and colours. Run it
-// again after changing them: node scripts/make-share-link-pictures.mjs. Needs Google Chrome and macOS `sips`;
+// again after changing them: node scripts/pictures/make-share-link-pictures.mjs. Needs Google Chrome and macOS `sips`;
 // CHROME_PATH points to another Chrome.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const WEB = new URL('../web/', import.meta.url);
+const WEB = new URL('../../web/', import.meta.url);
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const NAME = 'TooPeak'; // not the address: the picture always comes with the link
 /** Picture name → story colour, face and the chicken's mild dare. */

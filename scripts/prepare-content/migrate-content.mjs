@@ -3,9 +3,9 @@
 // the lesson's arrays) to the item library plus lesson lists. Run once, and again to
 // "adopt" a freshly imported lesson.
 //
-//   node scripts/migrate-content.mjs --dry        check only, write nothing
-//   node scripts/migrate-content.mjs              every listed lesson without content/days/<slug>.json
-//   node scripts/migrate-content.mjs day-30       one lesson
+//   node scripts/prepare-content/migrate-content.mjs --dry        check only, write nothing
+//   node scripts/prepare-content/migrate-content.mjs              every listed lesson without content/days/<slug>.json
+//   node scripts/prepare-content/migrate-content.mjs day-30       one lesson
 //
 // Safety: each lesson is rebuilt from library + lists and COMPARED with the old files
 // (voiceGeneration ignored); any other difference aborts before writing it. Lessons
@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { COLLECTIONS, buildDayFiles, libraryDir, manifestFile, readDayIndex, readJson, viewDir, writeJson, writeView } from '../lib/content.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const only = args.find((a) => !a.startsWith('--'));

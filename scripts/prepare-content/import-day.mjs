@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Import one lesson from Google Drive into the repo.
 //
-//   node scripts/import-day.mjs <drive-folder-link> [--slug day-1]
+//   node scripts/prepare-content/import-day.mjs <drive-folder-link> [--slug day-1]
 //
 // Output:
 //   public/assets/<slug>/images/<pdf>/p<page>-<i>.jpg   images extracted from PDFs
@@ -18,7 +18,7 @@ import * as fsp from 'node:fs/promises';
 import { parseFolderId, walkFolder, downloadFile } from './drive.mjs';
 
 const run = promisify(execFile);
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 const AUDIO_EXT = /\.(mp3|m4a|wav|aac|ogg)$/i;
 const PDF_EXT = /\.pdf$/i;
@@ -131,7 +131,7 @@ async function extractText(pdfPath) {
 async function main() {
   const [link, ...rest] = process.argv.slice(2);
   if (!link) {
-    console.error('Cách dùng: node scripts/import-day.mjs <link-drive-folder> [--slug day-1]');
+    console.error('Cách dùng: node scripts/prepare-content/import-day.mjs <link-drive-folder> [--slug day-1]');
     process.exit(1);
   }
   const slugFlag = rest.indexOf('--slug');

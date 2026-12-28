@@ -1,7 +1,7 @@
 // One exam paper as library items, like a lesson: each question set is its own document in `listening` (Parts 1-4) or
 // `exercises` (Parts 5-7), marked with `exam: <form>` instead of belonging to a day; `examManifests/{form}` lists the
 // set ids in order; `exam/{form}` stays the whole paper, the one document the app reads (docs/data-model.md).
-// Pure functions: push-exam.mjs writes what they return, scripts/test-exam-items.mjs checks them.
+// Pure functions: push-exam.mjs writes what they return, scripts/tests/test-exam-items.mjs checks them.
 
 import { createHash } from 'node:crypto';
 

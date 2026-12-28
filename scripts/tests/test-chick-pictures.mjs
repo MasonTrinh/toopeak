@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { mayDownloadAhead, scenesAhead } from '../../web/features/navigation/scenesAhead.js';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SCREENS = ['/', '/lessons', '/exam', '/day/day-1', '/day/day-1/game'];
 const NOT_AHEAD = {
   asleep: 'a rare error',

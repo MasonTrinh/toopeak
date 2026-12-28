@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Backs up all of Firestore plus the content/ folder to this machine, before changing the data structure.
 //
-//   node scripts/backup-firestore.mjs            → .cache/backup-<date>/ (firestore.json + content/)
+//   node scripts/publish/backup-firestore.mjs            → .cache/backup-<date>/ (firestore.json + content/)
 //
 // content/ is not in git (copyrighted material), so this is the only copy besides Firestore.
 // Needs a service account key at .cache/firebase-admin.json (see push-content.mjs).
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const KEY = path.join(ROOT, '.cache', 'firebase-admin.json');
 if (!existsSync(KEY)) { console.error('Thiếu .cache/firebase-admin.json'); process.exit(1); }
 initializeApp({ credential: cert(JSON.parse(readFileSync(KEY, 'utf8'))) });

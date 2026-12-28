@@ -53,6 +53,8 @@ const contentTests = [
   'exam',
 ];
 
+const lessonTestFiles = [];
+
 if (content) {
   const required = ['content/days.json', 'content/days', 'content/library', 'content/exam'];
   const missing = required.filter((file) => !existsSync(file));
@@ -61,25 +63,25 @@ if (content) {
     process.exit(1);
   }
   // Rebuild the views before any test reads them. Old views can mask broken manifests.
-  const build = spawnSync(process.execPath, ['scripts/build-content.mjs'], { stdio: 'inherit' });
+  const build = spawnSync(process.execPath, ['scripts/prepare-content/build-content.mjs'], { stdio: 'inherit' });
   if (build.error) throw build.error;
   if (build.status !== 0) process.exit(1);
-  for (const file of readdirSync('scripts').sort()) {
-    if (/^test-day-\d+\.mjs$/.test(file)) contentTests.push(file.slice(5, -4));
+  for (const file of readdirSync('scripts/tests/lessons').sort()) {
+    if (/^test-day-\d+\.mjs$/.test(file)) lessonTestFiles.push('scripts/tests/lessons/' + file);
   }
 }
 
 const tests = content ? contentTests : codeTests;
+const testFiles = [...tests.map((name) => 'scripts/tests/test-' + name + '.mjs'), ...lessonTestFiles];
 const failures = [];
-for (const name of tests) {
-  const file = 'scripts/test-' + name + '.mjs';
+for (const file of testFiles) {
   const args = content ? [file] : [file, '--code-only'];
   const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0) failures.push('node ' + args.join(' '));
 }
-if (!content) spawnSync(process.execPath, ['scripts/doc-sync.mjs'], { stdio: 'inherit' });
-console.log('\nPassed ' + (tests.length - failures.length) + '/' + tests.length + ' checks.');
+if (!content) spawnSync(process.execPath, ['scripts/tooling/doc-sync.mjs'], { stdio: 'inherit' });
+console.log('\nPassed ' + (testFiles.length - failures.length) + '/' + testFiles.length + ' checks.');
 if (failures.length) {
   console.error('Reproduce failures individually:\n' + failures.join('\n'));
   process.exitCode = 1;

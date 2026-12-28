@@ -1,5 +1,5 @@
 // Renaming an exam paper (scripts/commands/rename-exam-forms/rename.mjs): new ids, set ids, media folder, no source fields.
-//   node scripts/test-exam-form-rename.mjs
+//   node scripts/tests/test-exam-form-rename.mjs
 import assert from 'node:assert/strict';
 import { migratedAttempt } from '../commands/migrate-exam-attempts/attempt.mjs';
 import { newFormIdFor, renamedExamForm } from '../commands/rename-exam-forms/rename.mjs';

@@ -1,4 +1,4 @@
-// Whether something floating sits on a control. No React: scripts/test-help-chat.mjs runs it.
+// Whether something floating sits on a control. No React: scripts/tests/test-help-chat.mjs runs it.
 
 /**
  * True when the box lies on any of the others.

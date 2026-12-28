@@ -1,5 +1,5 @@
 // Listening and exercise sets carry no kind / type / mode: the rules come from `part`, the answers and the options.
-//   node scripts/test-set-modes.mjs
+//   node scripts/tests/test-set-modes.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { hasPhoto, isGradable, usesDictation } from '../../web/features/listening/listeningRules.js';

@@ -1,6 +1,6 @@
 // Progress sync engine (features/progress/engine.js) against a fake in-memory "cloud":
 // two devices, offline, conflicts, account switch.
-//   node scripts/test-progress-engine.mjs
+//   node scripts/tests/test-progress-engine.mjs
 import assert from 'node:assert/strict';
 import { EMPTY } from '../../packages/shared/progress/merge.js';
 import { EMPTY_META, flush, markDirty, setEntry, sync } from '../../web/features/progress/engine.js';

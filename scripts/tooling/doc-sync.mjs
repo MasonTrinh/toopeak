@@ -1,14 +1,14 @@
 // Reminds the author which docs talk about the code a branch changed. It never fails: whether a page is
 // still true is a judgement, and the answer goes in the final report (CLAUDE.md, "Docs after code").
 //
-//   node scripts/doc-sync.mjs [--base <ref>]   (also runs at the end of `npm test`)
+//   node scripts/tooling/doc-sync.mjs [--base <ref>]   (also runs at the end of `npm test`)
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const CODE_FILE = /^(web|server|packages|extension|scripts)\/.+\.(js|mjs|jsx|py|css)$/;
-const TEST_FILE = /(\.test\.|\/test\/|scripts\/test-)/;
+const TEST_FILE = /(\.test\.|\/test\/|scripts\/tests\/)/;
 // Decision records are dated history, so a later code change does not make them stale.
 const SKIPPED_DOC = /^(docs\/decisions|\.claude|content)\//;
 const LINKED_PATH = /\]\(([^)#\s]+)[^)]*\)/g;

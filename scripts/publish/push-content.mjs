@@ -26,7 +26,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { buildBundle, buildDayFiles, readDayIndex, readJson, readLibrary, readManifest, writeView } from '../lib/content.mjs';
 import { clearContentCache, contentCacheClientFromEnv, reportCacheClear } from '../lib/contentCache.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const KEY_PATH = path.join(ROOT, '.cache', 'firebase-admin.json');
 const LIMIT = 900_000; // Firestore limits a doc to 1 MB
 
@@ -71,7 +71,7 @@ async function main() {
   try {
     for (const slug of slugs) {
       if (!existsSync(path.join(ROOT, 'content', 'days', `${slug}.json`))) {
-        console.error(`✖ ${slug}: chưa có content/days/${slug}.json (chạy node scripts/migrate-content.mjs ${slug})`);
+        console.error(`✖ ${slug}: chưa có content/days/${slug}.json (chạy node scripts/prepare-content/migrate-content.mjs ${slug})`);
         failed = true;
         continue;
       }

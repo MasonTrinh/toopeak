@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Rename the `leaderboard` collection to `customer`.
 //
-//   node scripts/migrate-customer.mjs --dry          only print what would be copied
-//   node scripts/migrate-customer.mjs                COPY leaderboard/{uid} → customer/{uid} (merge)
-//   node scripts/migrate-customer.mjs --delete-old   delete the old `leaderboard` collection
+//   node scripts/commands/migrate-customer/index.mjs --dry          only print what would be copied
+//   node scripts/commands/migrate-customer/index.mjs                COPY leaderboard/{uid} → customer/{uid} (merge)
+//   node scripts/commands/migrate-customer/index.mjs --delete-old   delete the old `leaderboard` collection
 //
 // Copy, not move: the old web build reads `leaderboard` until the new one is deployed,
 // so deleting is a SEPARATE step, run after deploying and publishing the new
@@ -18,7 +18,7 @@ import path from 'node:path';
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
-const KEY_PATH = path.resolve(import.meta.dirname, '..', '.cache', 'firebase-admin.json');
+const KEY_PATH = path.resolve(import.meta.dirname, '..', '..', '..', '.cache', 'firebase-admin.json');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const deleteOld = args.includes('--delete-old');

@@ -196,7 +196,7 @@ for (const share of [wrong, right, set, exam]) {
   assert.ok(!hasSwearWord(title) && !hasSwearWord(description) && !`${title} ${description}`.includes('SECRET'));
 }
 for (const picture of ['mistake', 'set', 'right']) {
-  const file = new URL(`../web/public/brand/share-links/${picture}.jpg`, import.meta.url);
+  const file = new URL(`../../web/public/brand/share-links/${picture}.jpg`, import.meta.url);
   assert.ok(statSync(file).size < 300 * 1024, `${picture}.jpg is too big for chat apps`);
 }
 
@@ -281,8 +281,8 @@ assert.equal(storyOf({ share: exam, line: 'x', faceName: 'furious' }).label, 'Đ
 assert.equal(storyFaceOf({ situation: 'wrongReading', picture: { name: 'onFire' } }), 'onFire');
 
 // Every face on screen has its large copy.
-for (const file of readdirSync(new URL('../web/public/brand/chick-faces/', import.meta.url)))
-  assert.ok(existsSync(new URL(`../web/public/brand/chick-stories/${file}`, import.meta.url)), file);
+for (const file of readdirSync(new URL('../../web/public/brand/chick-faces/', import.meta.url)))
+  assert.ok(existsSync(new URL(`../../web/public/brand/chick-stories/${file}`, import.meta.url)), file);
 
 // Every moment the chicken can speak has a mild line.
 for (const situation of Object.keys(LINE_GROUPS)) assert.ok(!hasSwearWord(mildLineFor(situation)), situation);

@@ -1,11 +1,11 @@
 // Item library + lesson lists: every lesson rebuilds, and reordering / moving items is safe.
-//   node scripts/test-content-library.mjs
+//   node scripts/tests/test-content-library.mjs
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { buildDayFiles, readDayIndex, readLibrary, readManifest } from '../lib/content.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const lib = readLibrary(ROOT);
 const slugs = readDayIndex(ROOT);
 

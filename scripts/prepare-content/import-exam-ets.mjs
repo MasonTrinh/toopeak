@@ -337,14 +337,14 @@ function questionBlock(text, no) {
  * stored BEFORE picture 1.
  */
 function cropPhotos() {
-  const tmp = '.cache/ets-full-1-photos';
-  rmSync(tmp, { recursive: true, force: true });
-  mkdirSync(tmp, { recursive: true });
+  const photoDir = '.cache/tmp/ets-full-1-photos';
+  rmSync(photoDir, { recursive: true, force: true });
+  mkdirSync(photoDir, { recursive: true });
   const out = [];
 
   for (const page of PHOTO_PAGES) {
-    execFileSync('pdftohtml', ['-xml', '-q', '-f', String(page), '-l', String(page), PDF_PATH, join(tmp, `p${page}`)]);
-    const xml = readFileSync(join(tmp, `p${page}.xml`), 'utf8');
+    execFileSync('pdftohtml', ['-xml', '-q', '-f', String(page), '-l', String(page), PDF_PATH, join(photoDir, `p${page}`)]);
+    const xml = readFileSync(join(photoDir, `p${page}.xml`), 'utf8');
     const images = [...xml.matchAll(/<image top="(\d+)" left="\d+" width="\d+" height="\d+" src="([^"]+)"/g)].map(
       (m) => ({ top: Number(m[1]), src: m[2] }),
     );

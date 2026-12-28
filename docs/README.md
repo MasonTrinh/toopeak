@@ -46,7 +46,7 @@ API: https://api.toopeak.meanhoang.io.vn/
 
 Both suites print the command to rerun each failing test and exit non-zero on failure.
 Register a new test in the [runner](../scripts/tests/check.mjs) according to the data it needs.
-`scripts/test-day-N.mjs` files are picked up automatically. Logic tests should use small fixtures of their own.
+`scripts/tests/lessons/test-day-N.mjs` files are picked up automatically. Logic tests should use small fixtures of their own.
 
 ## Tracing problems
 

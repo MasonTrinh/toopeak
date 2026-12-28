@@ -39,7 +39,7 @@ node scripts/prepare-content/import-day.mjs "<drive-folder-link>" [--slug day-2]
 
 The script will:
 - Crawl the Drive folder recursively (no API key needed — it parses the folder page's HTML)
-- Download PDFs into `.cache/<slug>/` (not committed)
+- Download PDFs into `.cache/<slug>/` (not committed). Screenshots and trial output of your own go in `.cache/tmp/<slug>/`, not here
 - Download audio into `web/public/assets/<slug>/audio/`
 - Download **loose images** into `web/public/assets/<slug>/extra/` and **print a warning telling you to look at them** — on DAY 1 these turned out to be the answer key, and it was nearly missed the first time
 - Extract images embedded in the PDFs to `web/public/assets/<slug>/images/<pdf-name>/pNN-i.jpg`

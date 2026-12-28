@@ -61,7 +61,7 @@ day. `npm run push-exam -- <form>` pushes one paper and deletes nothing else. Na
 `node scripts/commands/rename-exam-forms/index.mjs [repo-root] [--apply]` renamed the older papers (local only).
 
 **Backups** use `npm run backup` with the local service account. This copies local
-content and exports Firestore to `.cache/backup-YYYY-MM-DD/`, including learner data.
+content and exports Firestore to `.cache/backups/backup-YYYY-MM-DD/`, including learner data.
 
 ## Vocabulary audio
 

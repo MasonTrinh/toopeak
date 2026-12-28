@@ -30,7 +30,7 @@ const FORCE = process.argv.includes('--force');
 const FORM_FILE = `content/exam/${FORM_ID}.json`;
 const AUDIO_DIR = `web/public/assets/exam/${FORM_ID}/audio`;
 const AUDIO_URL = `/assets/exam/${FORM_ID}/audio`;
-const TMP_DIR = `.cache/voice-${FORM_ID}`;
+const TMP_DIR = `.cache/tmp/voice-${FORM_ID}`;
 
 // Speaker tag in the ETS script → macOS voice.
 //

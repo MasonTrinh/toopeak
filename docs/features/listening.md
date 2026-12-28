@@ -64,7 +64,7 @@ A graded answer also goes to the [angry chicken](angry-chicken.md), which reacts
 
 ### Content and media
 
-- [transcribe.mjs](../../scripts/transcribe.mjs) runs whisper.cpp locally and writes into `content/library/listening/{slug}.json`. It splits options on A/B/C/D markers; if it cannot, a gradable set keeps `{ raw }` for review. See [publishing](../how-to/publishing.md).
+- [transcribe.mjs](../../scripts/prepare-content/transcribe.mjs) runs whisper.cpp locally and writes into `content/library/listening/{slug}.json`. It splits options on A/B/C/D markers; if it cannot, a gradable set keeps `{ raw }` for review. See [publishing](../how-to/publishing.md).
 - New media is staged in `web/public/assets`; `npm run push-assets` uploads it and rewrites `/assets/` refs to CDN URLs.
 - The base URL exists twice: [media.js](../../web/shared/lib/media.js) (app) and [scripts/lib/media.mjs](../../scripts/lib/media.mjs) (scripts). On Vercel, [next.config](../../web/next.config.mjs) redirects leftover `/assets/` paths to it.
 

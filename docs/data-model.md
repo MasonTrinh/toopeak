@@ -110,7 +110,7 @@ chat/{chatId}  { uid, title, messages: [{ question, kind, opener, answer }], cre
 - `uidAndUpdatedAt` is `"<uid>|<updatedAt>"`. The history list (20 latest) ranges and sorts on this one field, so
   Firestore's automatic index is enough and no composite index is deployed. Do not exempt it from indexing.
 - A conversation keeps its latest 50 exchanges and at most 2,000 characters of each answer, well under 1 MiB.
-- Nothing expires: a document stays until the learner deletes it. `scripts/backup-firestore.mjs` backs up every
+- Nothing expires: a document stays until the learner deletes it. `scripts/publish/backup-firestore.mjs` backs up every
   collection, so backups hold these conversations too.
 
 ### Shared rooms (server only)

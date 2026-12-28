@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 /**
  * Pronunciation button.
  *
- * With `src` it plays a pre-generated MP3 (see scripts/voice-vocab.mjs). Without it,
+ * With `src` it plays a pre-generated MP3 (see scripts/voice/voice-vocab.mjs). Without it,
  * it falls back to the browser's speechSynthesis.
  *
  * Why files first: speechSynthesis fails in the worst way. Chrome's speech engine gets

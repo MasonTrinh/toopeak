@@ -51,7 +51,7 @@ web/               Next.js app (Vercel Root Directory = web)
 server/            API server (Fastify)
 packages/shared/   pure rules used by web, server and scripts
 extension/         Chrome extension
-scripts/           import, build, publishing, migrations, checks
+scripts/           import, build, publishing, voice, one-off commands, checks (one folder each)
 docs/              product, architecture, data, features, how-to, decisions
 ```
 

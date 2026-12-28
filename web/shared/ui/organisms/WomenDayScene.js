@@ -5,7 +5,7 @@
 //
 // Layered rather than one ready-made scene so each piece has its own position, size and
 // speed, and one can be replaced without redoing the picture. The art is by illustrators,
-// from lottiefiles.com, run through `node scripts/prep-lottie.mjs women-day` to recolour
+// from lottiefiles.com, run through `node scripts/pictures/prep-lottie.mjs women-day` to recolour
 // it to a cream-card and rose tone.
 //
 // A SINGLE layer at z-index -1, BEHIND all content. Nothing runs in front of the content:

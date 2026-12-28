@@ -1,5 +1,5 @@
 // SHAPE of progress on Firestore ⇄ the flat progress store the app renders from.
-// No imports, on purpose, so `node` can run it in scripts/test-progress-shape.mjs.
+// No imports, on purpose, so `node` can run it in scripts/tests/test-progress-shape.mjs.
 //
 // Each ENTRY is its own learner document, keyed by item id, NOT by lesson, so
 // moving an item to another lesson keeps its progress:

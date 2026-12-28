@@ -1,5 +1,5 @@
 // A saved exam attempt moved to the renamed paper ids (scripts/commands/rename-exam-forms/rename.mjs).
-// Pure, used by index.mjs and scripts/test-exam-form-rename.mjs.
+// Pure, used by index.mjs and scripts/tests/test-exam-form-rename.mjs.
 
 import { newFormIdFor } from '../rename-exam-forms/rename.mjs';
 

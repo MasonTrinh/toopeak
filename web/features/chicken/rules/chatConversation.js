@@ -1,5 +1,5 @@
 // What the help chat shows and keeps: the messages, whether it turned gentle and when it is hidden. Nothing is stored in the browser.
-// No React: scripts/test-help-chat.mjs runs it.
+// No React: scripts/tests/test-help-chat.mjs runs it.
 import { CHAT_LINES, HEAT } from '../../../../packages/shared/angryChicken/lines.js';
 import { CHICKEN_OFF } from '../../../../packages/shared/angryChicken/reactions.js';
 

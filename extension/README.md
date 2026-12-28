@@ -11,7 +11,7 @@ Extension ID (fixed by the `key` in `manifest.json`): `aojgkbajpamkpfbcfafcakklj
 ## Set up once
 
 The easy way is the in-app guide (Settings → General → Translate on any website → See the guide, `/guides/extension`; guides live under `/guides/<name>`). It
-offers the zip of this folder, built by `npm run dev` / `npm run build` (`scripts/build-extension-zip.mjs`).
+offers the zip of this folder, built by `npm run dev` / `npm run build` (`scripts/tooling/build-extension-zip.mjs`).
 
 By hand:
 1. `config.js` (committed) points at production: `APP_URL` `https://toopeak.meanhoang.io.vn`, `API_URL` `https://api.toopeak.meanhoang.io.vn`. To try a local API, change `API_URL` to `http://localhost:8080` and do not commit that change.
@@ -27,6 +27,6 @@ Without a key you can still look words up (limited per minute); the Save button 
   and sent as `X-Api-Key`. The API server maps it to the learner by its hash (`apiKeys/{uid}.keyHash`) and writes with the Admin SDK.
 - `background.js`: keeps the key and calls the public API. `popup.js`: add or remove the key (the app must accept it first).
 - `ui.css`: tokens copied from `web/styles/tokens.css` plus the app's button and word-card styles (a test fails if a token drifts). Copy is English and matches the app's text where the app has the same words.
-- `content.js`: the selection card (shadow DOM). Its word pattern must match `lookupText`; `node scripts/test-words.mjs` checks it.
+- `content.js`: the selection card (shadow DOM). Its word pattern must match `lookupText`; `node scripts/tests/test-words.mjs` checks it.
 - API (`/public/v1`, contract in [openapi.public.yaml](../server/openapi.public.yaml)): `POST /words/lookup` (meaning), `GET /words/{id}` (is it saved), `PUT /words/{id}` (save, with the looked-up `entry`), `DELETE /words/{id}` (undo). `{id}` is `my-` plus the word (`wordId` in `background.js`).
 - People who installed an earlier version must install this one: the old version calls routes that no longer exist.

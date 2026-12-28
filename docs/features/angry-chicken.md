@@ -203,7 +203,7 @@ All in `packages/shared/angryChicken/lines/`, joined by [lines.js](../../package
 | `heat.js` | the three heat numbers | |
 
 **Add a line:** open the file of its situation and add `'<new ID>': '<text>'` under `HEAT.GRUMPY`, `HEAT.SNAPPY` or
-`HEAT.SWEARING`. Then record it with [voice-chicken.mjs](../../scripts/voice-chicken.mjs). The ID is the name of the
+`HEAT.SWEARING`. Then record it with [voice-chicken.mjs](../../scripts/voice/voice-chicken.mjs). The ID is the name of the
 recording: never reuse one, and a changed text gets a new ID. Run `npm run test:angry-chicken`.
 
 **Add a situation:** a new file in `lines/` with the three heats, joined in `lines.js`; then name its pool in

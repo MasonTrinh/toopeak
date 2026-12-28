@@ -54,7 +54,7 @@ findings are must-fix. Then `/code-review` on the branch diff, then `arch-review
 - Pre-push: `npm test` (all must pass), `npm run build` for web changes, `npm run test:server` for API changes, `npm run test:docs` when docs or scripts changed.
 - Commit and push the task branch automatically once an item has evidence. Merging into `main` and deploying wait for the owner's word.
 - Merging into `main` deploys nothing; pushing a version tag `v*` deploys the API, then the web. Merging, tagging and deploying wait for the owner's word. Steps and checks: [docs/how-to/deploy.md](../docs/how-to/deploy.md).
-- Never stage: `.env*`, `.cache/`, `content/`, `ext-key.pem`, `.playwright-cli/`, `scripts/test-day-24.mjs` (owner's file).
+- Never stage: `.env*`, `.cache/`, `content/`, `ext-key.pem`, `.playwright-cli/`, `test-day-24.mjs` in `scripts/` or `scripts/tests/lessons/` (owner's file).
 
 ## §10 Auto-run: extra PARK items
 Data migrations or publishes to Firestore, changes to `firestore.rules`, anything that needs a paid plan, breaking changes to `/public/v1`, deleting a lesson slug, a new Vercel project or domain.
@@ -98,7 +98,7 @@ Data migrations or publishes to Firestore, changes to `firestore.rules`, anythin
   9. A design pattern only where the code already branches on a type or a mode; a pattern for one case is a finding.
 
 ### verifier
-- UI claims need a screenshot at 390 and 1280; backend claims need raw test or `curl` output.
+- UI claims need a screenshot at 390 and 1280 (outside a ship task it goes in `.cache/tmp/`, see `scripts/README.md`); backend claims need raw test or `curl` output.
 
 ### product
 - Personal study app for reaching TOEIC 900; speed of each screen beats extra options. No paid services without the owner's word ([docs/product.md](../docs/product.md)).

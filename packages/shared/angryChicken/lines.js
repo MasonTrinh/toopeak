@@ -1,7 +1,7 @@
 // Every line the angry chicken says, one file per situation in ./lines/. Import from here.
 //
 // To add a line: open the file of its situation, add `'<new ID>': '<text>'` under its heat, then record it with
-// scripts/voice-chicken.mjs. The ID is also the name of the recording (<ID>.mp3): never reuse one, and give a changed
+// scripts/voice/voice-chicken.mjs. The ID is also the name of the recording (<ID>.mp3): never reuse one, and give a changed
 // text a new ID.
 // To add a situation: new file in ./lines/, then add it below.
 // Rules for new lines: mock the mistake and the laziness, never the person's race, gender, religion, region, disability,

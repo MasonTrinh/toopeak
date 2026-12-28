@@ -1,0 +1,65 @@
+﻿import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { assemble } from '../../../web/features/lesson/rules/schema.js';
+import { isGradable } from '../../../web/features/listening/listeningRules.js';
+import { mediaChecker } from '../../lib/media.mjs';
+import { setPathFromId } from '../../../packages/shared/setPath.js';
+
+const hasMedia = await mediaChecker();
+
+const read = (name) => JSON.parse(readFileSync(`content/day-21/${name}.json`, 'utf8'));
+const day = assemble('day-21', { day: read('day'), theory: read('theory'), vocabulary: read('vocabulary'), listening: read('listening'), exercises: read('exercises') });
+
+assert.equal(day.no, 21); assert.equal(day.phase, 3); 
+assert.deepEqual(day.collections, ['theory', 'vocabulary', 'listening', 'exercises']);
+
+// Class web homework (2020 Test 4 Part 1/2) first, then the Drive Part 3 chapters, then the web's D6 dictation.
+assert.deepEqual(day.listening.map((s) => [setPathFromId(s.id), s.questions.length]),
+  [['hw-2020-test-4-p1', 6], ['hw-2020-test-4-p2', 25], ['ch8', 21], ['ch9', 21], ['words', 48]]);
+const ids = day.listening.flatMap((s) => s.questions.map((q) => q.id));
+assert.equal(new Set(ids).size, ids.length);
+const words = day.listening.find((s) => setPathFromId(s.id) === 'words');
+assert.ok(!isGradable(words)); 
+for (const q of words.questions) {
+  assert.ok(hasMedia(q.audio), q.audio);
+  assert.ok(q.transcript && q.transcript === q.transcript.trim(), q.id);
+}
+for (const set of day.listening.filter((s) => isGradable(s))) {
+  for (const q of set.questions) {
+    assert.ok(hasMedia(q.audio), q.audio);
+    assert.ok(set.choices.includes(q.answer), q.id);
+    if (set.part === 3) {
+      assert.ok(/^(W|M\d?): /m.test(q.transcript), q.id);
+    }
+    if (q.image) assert.ok(hasMedia(q.image), q.image);
+    if (set.part === 1) assert.ok(q.image, q.id);
+    if (set.part === 2) assert.ok(q.transcript.Q, q.id);
+    if (set.part === 3) for (const letter of set.choices) assert.ok(q.options[letter], q.id);
+    else for (const letter of set.choices) assert.ok(q.transcript[letter], q.id);
+  }
+}
+// "Look at the graphic" conversations (19–21) carry the order form / coupon.
+const KEYS = { ch8: 'ADCCBDDBCCAAAACBDCCDA', ch9: 'CABBBCCDABADABCBCABAD' };
+for (const code of ['ch8', 'ch9']) {
+  const set = day.listening.find((s) => setPathFromId(s.id) === code);
+  assert.equal(set.questions.map((q) => q.answer).join(''), KEYS[code]);
+  assert.deepEqual(set.questions.filter((q) => q.image).map((q) => q.no), [19, 20, 21]);
+}
+
+assert.deepEqual(day.exercises.map((s) => s.questions.length), [17, 17, 17, 16, 2, 2, 3, 3, 4, 4]);
+for (const q of day.exercises.flatMap((s) => s.questions)) {
+  assert.ok(['A', 'B', 'C', 'D'].includes(q.answer), q.id);
+}
+// Part 5: every sentence has a blank.
+for (const q of day.exercises.filter((s) => s.part === 5).flatMap((s) => s.questions)) {
+  assert.ok(q.text.includes('______'), q.id);
+}
+for (const q of day.exercises.filter((s) => s.part === 7).flatMap((s) => s.questions)) {
+  assert.ok(q.passage.text, q.id);
+}
+
+assert.equal(day.vocabulary.length, 25);
+assert.equal(new Set(day.vocabulary.map((v) => v.word)).size, 25);
+for (const v of day.vocabulary) for (const accent of ['uk', 'us']) assert.ok(hasMedia(v.voice[accent]));
+assert.ok(hasMedia('/assets/day-21/flashcard.pdf'));
+console.log('✓ Day 21: 121 listening questions (31 class web, 42 ETS Part 3, 48 web dictation words), 67 adjective + 18 Part 7 questions, 25 contract-law words with both voices');

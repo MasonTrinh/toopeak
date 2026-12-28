@@ -1,4 +1,4 @@
-// The recorded line of a reaction. No React and no DOM here, so scripts/test-angry-chicken.mjs can drive it with a
+// The recorded line of a reaction. No React and no DOM here, so scripts/tests/test-angry-chicken.mjs can drive it with a
 // fake audio element and fake downloads.
 import { MEDIA_BASE } from '../../../shared/lib/media.js';
 

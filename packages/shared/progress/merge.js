@@ -1,5 +1,5 @@
 // MERGE RULES for two copies of progress. Imports nothing, on purpose, so `node`
-// can run this file directly from scripts/test-merge.mjs without a bundler.
+// can run this file directly from scripts/tests/test-merge.mjs without a bundler.
 //
 // This is where data is easiest to lose, so it has its own test:
 //   npm run test:merge

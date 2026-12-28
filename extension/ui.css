@@ -1,5 +1,5 @@
 /* Shared by the selection card (inside a shadow root) and the toolbar popup.
-   The custom properties below are copied from styles/tokens.css; scripts/test-words.mjs fails if a value drifts.
+   The custom properties below are copied from styles/tokens.css; scripts/tests/test-words.mjs fails if a value drifts.
    Components mirror .btn / .btn-primary / .btn-quiet (styles/components.css) and .word-* (styles/words.css). */
 :root, :host {
   --space-1: 4px;

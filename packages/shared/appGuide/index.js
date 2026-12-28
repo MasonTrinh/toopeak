@@ -2,7 +2,7 @@
 //   1. the landing page (/) renders it;
 //   2. the help chat (server/src/integrations/gemini.js) gets guideForAssistant() as its facts.
 // Call the product a website in these texts, never an app: readers took "app" to mean a download.
-// `checks` is not for readers: scripts/test-app-guide.mjs compares it with the code. `chatQuestionVi` is the question
+// `checks` is not for readers: scripts/tests/test-app-guide.mjs compares it with the code. `chatQuestionVi` is the question
 // the help chat offers as a button for this entry, which must be able to answer it. How to edit: docs/features/landing.md
 import { STUDY_FEATURES } from './study.js';
 import { PRACTICE_FEATURES } from './practice.js';

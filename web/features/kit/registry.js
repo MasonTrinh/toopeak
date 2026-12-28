@@ -1,5 +1,5 @@
 // The kit catalogue (/kit): the app's REAL components. When adding a component to shared/ui, add
-// an entry in entries/<layer>.js and a line in docs/ui-kit.md (scripts/test-ui-kit.mjs will remind you).
+// an entry in entries/<layer>.js and a line in docs/ui-kit.md (scripts/tests/test-ui-kit.mjs will remind you).
 // Text on the kit pages is deliberately not translated.
 
 import { FOUNDATIONS_ENTRIES } from './entries/foundations';

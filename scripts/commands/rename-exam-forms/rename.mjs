@@ -1,5 +1,5 @@
 // How one exam paper is renamed and cleaned: ids say only the year (or series) and the test number, and the fields
-// about where the paper came from are dropped. Pure functions, used by index.mjs and scripts/test-exam-form-rename.mjs.
+// about where the paper came from are dropped. Pure functions, used by index.mjs and scripts/tests/test-exam-form-rename.mjs.
 
 import { setIdFor } from '../../lib/examItems.mjs';
 
